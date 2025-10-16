@@ -1,0 +1,17 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.neptune</groupId>
+    <artifactId>cba-investment-parent</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>cba-investment-parent</name>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>transaction-common</module>
+        <module>customer-common</module>
+        <module>notification-common</module>
+        <module>setup-common</module>
+        <module>investment-common</module>
+        <module>investment-service</module>
+    </modules>
+</project>

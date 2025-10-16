@@ -1,0 +1,60 @@
+version: "3.9"
+
+services:
+  notifier:
+    container_name: notificationservice
+    ports:
+      - "50051:50051"
+    env_file:
+      - ./.env
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PORT: 50051
+      DB_URL: ${DB_URL}
+      AMQP_SERVER_URL: amqp://guest:guest@message_broker:5672/
+      IP_INTEGRATED_URL: ${IP_INTEGRATED_URL}
+      IP_INTEGRATED_USERNAME: ${IP_INTEGRATED_USERNAME}
+      IP_INTEGRATED_PASSWORD: ${IP_INTEGRATED_PASSWORD}
+      SMTP_USERNAME: ${SMTP_USERNAME}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      ONE_SIGNAL_APP_ID: ${ONE_SIGNAL_APP_ID}
+      ONE_SIGNAL_APP_URL: ${ONE_SIGNAL_APP_URL}
+      ONE_SIGNAL_REST_API: ${ONE_SIGNAL_REST_API}
+    restart: on-failure
+    depends_on:
+      - message_broker
+    networks:
+      - cba_notifier_network
+
+  message_broker:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - ${HOME}/dev-rabbitmq/data/:/var/lib/rabbitmq
+      - ${HOME}/dev-rabbitmq/log/:/var/log/rabbitmq
+
+    networks:
+      - cba_notifier_network
+
+  notification_database:
+    image: postgres:alpine3.18
+    command: postgres -c max_connections=200
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGUSER: postgres
+    volumes:
+      - cba_notifier_dev_db:/var/lib/postgresql/data
+    networks:
+      - cba_notifier_network
+
+volumes:
+  cba_notifier_dev_db:
+
+networks:
+  cba_notifier_network:
+    driver: bridge

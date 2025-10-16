@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package com.neptune.cba;
+
+option java_multiple_files = true;
+option java_package = "com.neptune.cba.transaction.easy_pay";
+
+service EasyPayService {
+  rpc easy_pay(EasyPayRequest) returns (EasyPayResponse) {
+  }
+  rpc all_bank(AllBankRequest) returns (AllBankResponse) {
+  }
+}
+
+message EasyPayRequest {
+  string sourceInstitutionCode =1;
+  string beneficiaryAccountName =2;
+  string beneficiaryAccountNumber = 3;
+  string beneficiaryBankVerificationNumber =4;
+  string beneficiaryKYCLevel =5;
+  string originatorAccountName =6;
+  string destinationInstitutionCode =7;
+  string originatorAccountNumber =8;
+  string originatorBankVerificationNumber =9;
+  int32 originatorKYCLevel =10;
+  string mandateReferenceNumber =11;
+  string nameEnquiryRef =12;
+  string originatorNarration = 13;
+  string paymentReference = 14;
+  string transactionLocation = 15;
+  string beneficiaryNarration = 16;
+  string billerId =17;
+  string customerAccountName = 18;
+  string customerAccountNumber =19;
+  double amount =20 ;
+  int64 id = 21;
+}
+
+message EasyPayResponse {
+  string message = 1;
+  string code = 2;
+}
+
+message AllBankResponse {
+  repeated Bank bank = 1;
+}
+message AllBankRequest {
+
+}
+
+message Bank {
+  string bankCode =1;
+  string bankName =2;
+  string sortcode = 3;
+  string cbNcode = 4;
+  string category = 5;
+}

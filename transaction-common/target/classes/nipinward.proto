@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package com.neptune.cba;
+
+option java_multiple_files = true;
+option java_package = "com.neptune.cba.transaction.nip_inward";
+
+service NipInwardService {
+  rpc nip_inward(NipInwardRequest) returns (NipInwardResponse) {
+  }
+}
+
+message NipInwardRequest {
+      string sessionID =1;
+      string beneficiaryAccountName =2;
+      string beneficiaryAccountNumber = 3;
+      string beneficiaryBankVerificationNumber =4;
+      string originatorAccountName =5;
+      string originatorAccountNumber =6;
+      string originatorBankVerificationNumber =7;
+      string originatorKYCLevel =8;
+      string originatorInstitution = 9;
+      string transactionLocation =10;
+      double post_amt =11 ;
+      string narration =12;
+      string referenceNo =13;
+      string nameEnquiryRef = 14;
+      string channel = 15;
+      string transferType =16;
+      string destinationInstCode =17;
+      string transactionCode = 18;
+      string authorizationCode =19;
+      string sourceInstCode =20;
+      string paymentRef =21;
+      string mandateRef =22;
+      double transactionFee =23;
+
+
+
+
+}
+
+message NipInwardResponse {
+  string message = 1;
+  string code = 2;
+}

@@ -1,0 +1,99 @@
+syntax = "proto3";
+
+package com.neptune.cba;
+
+option java_multiple_files = true;
+option java_package = "com.neptune.cba.transaction.investment";
+
+service InvestmentService {
+  rpc disburseInvestment(DisburseInvestmentRequest) returns (tdResponse) {
+  }
+  rpc terminateInvestment(TerminateInvestmentRequest) returns (tdResponse) {
+  }
+  rpc topUpInvestment(topUpInvestmentRequest) returns (tdResponse) {
+  }
+  rpc toUpHistory(topUpHistoryRequest) returns (TdHistoryResponse) {
+  }
+  rpc investmentAcura(InvestmentAcuraRequest) returns (tdResponse) {
+  }
+
+}
+
+message DisburseInvestmentRequest {
+  string settlement_account = 1;
+  string td_account =2;
+  double amount =3;
+  string narration =4;
+  double expected_interest = 5;
+  bool is_up_front = 6;
+}
+message TerminateInvestmentRequest {
+  string settlement_account = 1;
+  string td_account =2;
+  double accrued_interest =5;
+  double principal = 6;
+  string product_code = 7;
+  double penalty_amount =3;
+  string narration =4;
+  bool is_up_front =8;
+}
+message topUpInvestmentRequest {
+  string settlement_account = 1;
+  string td_account =2;
+  float top_up_amount =3;
+  string term =4;
+  string narration =5;
+}
+message topUpHistoryRequest {
+  string td_account =1;
+}
+
+message tdResponse {
+  string message = 1;
+  string code = 2;
+}
+message TdHistoryResponse {
+  repeated TdTransaction_history td_history = 1;
+}
+
+message TdTransaction_history {
+  string accountnumber =1;
+  string bankname =2;
+  double bkbalance =3;
+  int32  idno =4;
+  string narration = 6;
+  string refno =7;
+  int32  rn =8;
+  float tranamount =9;
+  string trandate =10;
+  string valuedate =11;
+
+}
+
+message InvCustomerAccurrude {
+  string  investmentId=1;
+  double accurrudeInterest=2;
+  bool canTerminate =3;
+  bool allowTopUp = 4;
+  double topUpAmount =5;
+  string settleAccount =6 ;
+  double principal=7;
+  double maturedInterest =8;
+  bool allowMonthlyInterest = 9;
+  bool isUpfront = 10;
+  double BookPrincipal=11;
+  bool isMonthly =12;
+  bool canPayInterest = 13;
+  double acrudeYetUnpaid = 14;
+}
+message AccurudeInvData {
+  repeated InvCustomerAccurrude data =1; //
+  string code=2;
+}
+message  InvestmentAcuraRequest{
+  repeated AccurudeInvData data= 1  ;
+  bool isEom =2;
+}
+message AccuralInvStatusRequest {
+  string requestId =1;
+}

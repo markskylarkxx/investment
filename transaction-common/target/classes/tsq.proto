@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package com.neptune.cba;
+
+option java_multiple_files = true;
+option java_package = "com.neptune.cba.transaction.tsq";
+
+service TsqService {
+  rpc tsq(TsqRequest) returns (TsqResponse) {
+  }
+}
+
+message TsqRequest {
+  string sessionID =1;
+  string sourceInstCode =2;
+  string ChannelCode =3;
+}
+
+message TsqResponse {
+  string message = 1;
+  string code = 2;
+}

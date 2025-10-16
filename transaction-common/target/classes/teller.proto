@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package com.neptune.cba;
+
+option java_multiple_files = true;
+option java_package = "com.neptune.cba.transaction.teller";
+
+service TellerService {
+  rpc vaultIn(vaultRequest) returns (TellerResponse) {
+  }
+  rpc vaultOut(vaultRequest) returns (TellerResponse) {
+  }
+  rpc sellCash(vaultRequest) returns (TellerResponse) {
+  }
+  rpc buyCash(vaultRequest) returns (TellerResponse) {
+  }
+  rpc requestResponse(requestPayload) returns (TellerResponse) {
+  }
+  rpc requestList(emptyRequest) returns (requestListResponse) {
+  }
+}
+
+message vaultRequest {
+  string teller_id =1;
+  string ledger_id =2;
+  string amount =3;
+}
+
+message requestPayload {
+  string teller_id =1;
+  string request_id =2;
+}
+
+message TellerResponse {
+  string message = 1;
+  string code = 2;
+}
+
+message emptyRequest {
+}
+
+message requestListResponse {
+  repeated SingleRequest singleRequest = 1;
+}
+
+message SingleRequest {
+  string teller_id =1;
+  string ledger_id =2;
+  string amount =3;
+  string date = 4;
+}

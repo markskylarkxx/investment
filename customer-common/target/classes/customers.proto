@@ -1,0 +1,640 @@
+syntax = "proto3";
+
+//import "account.proto";
+//import "customer.proto";
+//
+//import "kyc.proto";
+// import "product.proto";
+// import "document.proto";
+
+import "google/protobuf/timestamp.proto";
+
+
+package customers;
+
+service CustomerService {
+  // rpc DeleteAccount(DeleteAccountRequest) returns (Empty) {}
+  // rpc EditAccount(EditAccountRequest) returns (Empty) {}
+  // rpc GetAccount(GetAccountRequest) returns (GetAccountResponse) {}
+
+  rpc CreateCustomer(CreateCustomerRequest) returns (CreateCustomerResponse) {}
+  rpc UpdateCustomer(UpdateCustomerRequest) returns (Empty) {}
+  // rpc GetCustomerById(GetCustomerByIdRequest) returns (GetCustomerResponse) {}
+  rpc GetCustomerByPhone(GetCustomerByPhoneRequest) returns (GetCustomerResponse) {}
+  rpc GetCustomerByAccount(GetCustomerByAccountRequest) returns (GetCustomerByAccountResponse) {}
+  rpc GetCustomerById(GetCustomerByIdRequest) returns (GetCustomerResponse){}
+  rpc GetCustomers(GetCustomersRequest) returns (GetCustomersResponse) {}
+  rpc RevokeCustomerAccess(revokeCustomerAccessRequest) returns (Empty) {}
+
+  rpc NameEnquiry(NameEnquiryRequest) returns (NameEnquiryResponse) {}
+  // rpc GetDocument(GetDocumentRequest) returns (GetDocumentResponse) {}
+
+  rpc KycAddressApproval(KycAddressApprovalRequest) returns (Empty) {}
+  //  rpc KycDocApprovalRequest(KycDocApprovalRequest) returns (Empty) {}
+  rpc RejectKycAddress(RejectKycAddressRequest) returns (Empty) {}
+  rpc RejectKycDocument(RejectKycDocRequest) returns (Empty) {}
+  rpc GetAddress(GetAddressRequest) returns (GetAddressResponse){}
+  rpc UpdateAddress(UpdateAddressRequest) returns (Empty){}
+  rpc kycUpdate(kycUpdateRequest) returns (Empty){}
+  rpc GetAccountNumbers(Empty) returns (GetAccountNumbersResponse){}
+  rpc GetKycData(GetKycDataRequest) returns (GetKycDataResponse){}
+
+  rpc CreateCustomerProduct(CreateCustomerProductRequest) returns (CreateCustomerProductResponse){}
+  rpc DeleteCustomerProduct(DeleteCustomerProductRequest) returns (Empty){}
+  rpc CreateCorporateCustomerProduct(CreateCustomerProductRequest) returns (CreateCustomerProductResponse){}
+  //  rpc GetCustomerProducts(GetCustomerProductsRequest) returns (GetCustomerProductsResponse){}
+
+  rpc CreateCorporateAccount(CreateCorporateAccountRequest) returns (CreateCustomerResponse){}
+  rpc ToggleProductStatus(ToggleProductStatusRequest) returns (Empty){} // new update
+
+  rpc GetCorporateCustomerByAccount(GetCustomerByAccountRequest) returns (GetCorporateByAccountResponse) {}
+
+
+
+
+  // rpc KycApproval(KycApprovalRequest) returns (KycApprovalResponse) {}
+  // rpc ApproveKyc(ApproveKycRequest) returns (Empty) {}
+  // rpc RejectKyc(RejectKycRequest) returns (Empty) {}
+  // rpc GetKyc(KycApprovalRequest) returns (GetKycResponse) {}
+  // rpc GetAllPendingApprovalKyc(GetAllPendingApprovalKycRequest) returns (GetKycResponse) {}
+
+  rpc BaseUrl(BaseUrlRequest) returns (Empty){}
+}
+
+//account
+message DeleteAccountRequest {
+  string customer_id = 1;
+  // string signed_key = 2;
+}
+message GetCorporateByAccountResponse {
+  string id = 1;
+  string company_name = 2;
+  string company_registration_no = 3;
+  string date_of_registration = 4;
+  string country_of_registration = 5;
+  string last_name = 6;
+  string first_name = 7;
+  string middle_name = 8;
+  string rim_number = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp updated_at = 11;
+  repeated AccountProducts products = 12;
+  CorporateCustomerKyc kyc = 13;
+  CorporateCustomerContactInfo contact_info = 14;
+  // string effective_balance = 12;
+  // string ledger_balance = 13;
+}
+message CorporateCustomerKyc {
+  string id = 1;
+  repeated Document documentsAndIdentity = 2;
+  CorporateUserAddress corporate_customer_address = 3;
+  string signature = 4;
+  string bvn = 5;
+  string tin = 6;
+  string passport_photograph = 7;
+  string kyc_level = 8;
+  string tier = 9;
+  bool tin_verified = 10;
+}
+message CorporateCustomerContactInfo {
+  string id = 1;
+  string principal_officer_lastname = 2;
+  string principal_officer_first_name = 3;
+  string principal_officer_middle_name = 4;
+  string sex = 17;
+  string date_of_birth = 5;
+  string title = 6;
+  string contact_phone_number = 7;
+  string alternate_phone = 8;
+  string office_phone_number = 9;
+  string email_address = 10;
+  string introducer = 11;
+  string rsm = 12;
+  string restriction = 13;
+  string updated_at = 14;
+  string created_at = 15;
+}
+message CorporateUserAddress {
+  string id = 1;
+  string company_address = 2;
+  string state = 3;
+  string city = 4;
+  string country = 5;
+  string primary_company_address = 6;
+  string primary_company_state = 7;
+  string primary_company_city = 8;
+  string primary_company_country = 9;
+  string address = 10;
+  string verification_status = 11;
+  string created_at = 12;
+  string updated_at = 13;
+}
+
+message EditAccountRequest {
+  string customer_id = 1;
+  string account_name = 2;
+  string  signed_key = 3;
+}
+
+message GetAccountRequest {
+  string customer_id = 1;
+  // string  signed_key = 2;
+}
+
+message ToggleProductStatusRequest {
+  string product_id = 1;
+}
+
+message GetAccountResponse {
+  Account response = 1;
+}
+
+message NameEnquiryRequest {
+  // string signed_key = 1;
+  string account_number = 1;
+}
+
+message NameEnquiryResponse {
+  string response_code = 1;
+  string account_name = 2;
+  string account_number = 3;
+  string kyc_level = 4;
+  string bvn = 5;
+  string product_type = 6;
+}
+
+message GetAccountNumbersResponse {
+  repeated AccountNumber account_numbers = 1;
+}
+
+message AccountNumber {
+  string account_number = 1;
+  string old_account_no = 2; // May 2
+}
+
+message Account {
+  string id = 1;
+  string account_name = 2;
+  string account_number = 3;
+}
+
+
+//customer
+message Customer {
+  string id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  string phone_number = 4;
+  string email = 5;
+  string mother_maiden_name = 6;
+  string middle_name = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+  repeated AccountProducts products = 10;
+  Kyc kyc = 11;
+}
+
+message CreateCustomerRequest {
+  string email = 1;
+  string first_name = 2;
+  string last_name = 3;
+  string residency = 4;
+  string next_of_kin_first_name = 5;
+  string next_of_kin_phone = 6;
+  string mother_maiden_name = 7;
+  string next_of_kin_email = 8;
+  string next_of_kin_address = 9;
+  string next_of_kin_lga_of_origin = 10;
+  string next_of_kin_state_of_origin = 11;
+  string next_of_kin_residential_lga = 12;
+  string next_of_kin_residential_state = 13;
+  string residential_state = 14;
+  string residential_lga = 15;
+  string state_of_origin = 16;
+  string lga_of_origin = 17;
+  string passport_photograph = 18;
+  string signature = 19;
+  string bvn = 20;
+  string customer_id = 21;
+  string middle_name = 22;
+  string next_of_kin_last_name = 23;
+  string next_of_kin_middle_name = 24;
+  string residential_city = 25;
+  string residential_postal_code = 26;
+  string residential_address = 27;
+  string country = 28;
+  string occupation= 29;
+  string name_of_employer = 30;
+  bool current = 31;
+  string employer_address= 32 ;
+  string employment_category= 33;
+  string start_date= 34 ;
+  string end_date= 35 ;
+  string duration_of_employment= 36 ;
+  string employer_phone= 37 ;
+  string position = 38;
+  string contact_phone_number = 39 ;
+  string alternate_phone_number = 40 ;
+  string mother_name = 41;
+  string  name_of_spouse = 42 ;
+  string  sex = 43 ;
+  string date_of_birth = 44 ;
+  string father_name = 45 ;
+  string education = 46 ;
+  string marital_status = 47 ;
+  string tin = 48 ;
+  string nin = 49 ;
+}
+
+message CreateCorporateAccountRequest {
+  string company_name = 1;
+  string company_registration_no = 2;
+  string date_of_registration = 3;
+  string country_of_registration = 4;
+  string company_address = 5;
+  string state = 6;
+  string city = 7;
+  string country = 8;
+  string surname = 9;
+  string bvn = 10;
+  string tin = 11;
+  string address = 12;
+  string principal_officer_lastname_principal_officer_first_name = 13;
+  string principal_officer_middle_name = 14;
+  string sex = 15;
+  string date_of_birth = 16;
+  string title = 17;
+  string contact_phone_number = 18;
+  string alternate_phone = 19;
+  string office_phone_number = 20;
+  string email_address = 21;
+  string directors_information = 22;
+  string id_type = 23;
+  string date_of_expiration = 24;
+  string Place_of_issuance = 25;
+  string id_number = 26;
+  string country_of_issuance = 27;
+  string date_of_issuance = 28;
+  string fathers_name = 29;
+  string mothers_name = 30;
+  string nationality = 31;
+  string business_category = 32;
+  string ownership_structure = 33;
+  string Product = 34;
+  string account_number = 35;
+  string signature = 36;
+  string Photo_upload = 37;
+}
+
+message CreateCustomerResponse {
+  string id = 1;
+}
+
+message UpdateCustomerRequest {
+  string id = 1;
+  UpdateData updateData = 2;
+  string signed_key = 3;
+}
+
+message GetCustomerByIdRequest {
+  string id = 1;
+  string signed_key = 2;
+}
+
+message GetCustomerByPhoneRequest {
+  string phone_number = 1;
+  string signed_key = 2;
+}
+
+message GetCustomerByAccountRequest {
+  string account_number = 1;
+  string signed_key = 2;
+}
+
+message GetCustomerResponse {
+  Customer customer = 1;
+}
+
+message GetCustomerByAccountResponse {
+  string id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  string contact_phone_number = 4;
+  string email = 5;
+  string mother_maiden_name = 6;
+  string middle_name = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+  repeated AccountProducts products = 10;
+}
+
+message GetCustomersRequest {
+  string signed_key = 1;
+}
+
+message GetCustomersResponse {
+  repeated Customer customer = 1;
+}
+
+message GenericResponse {
+  string status = 1;
+  string message = 2;
+}
+
+message revokeCustomerAccessRequest {
+  string signed_key = 1;
+  string id = 2;
+}
+
+message BaseUrlRequest {
+  string signed_key = 2;
+}
+
+message Empty {}
+
+message UpdateData {
+  string email = 1;
+  string first_name = 2;
+  string last_name = 3;
+  string phone_number = 4;
+  // string next_of_kin = 5;
+  // string next_of_kin_phone = 6;
+  string mother_maiden_name = 5;
+  // string next_of_kin_email = 8;
+  // string next_of_kin_address = 9;
+  // string next_of_kin_lga_of_origin = 10;
+  // string next_of_kin_state_of_origin = 11;
+  // string next_of_kin_residential_lga = 12;
+  // string next_of_kin_residential_state = 13;
+  // string residential_state = 14;
+  // string residential_lga = 15;
+  // string state_of_origin = 16;
+  // string lga_of_origin = 17;
+}
+//document
+// message CreateDocumentRequest {
+//   string document_name = 1;
+//   string document_url = 2;
+//   string valid_till = 3;
+//   string customer_id = 4;
+//   string signed_key = 5;
+// }
+
+// message CreateDocumentResponse {
+//   string id = 1;
+// }
+
+message DeleteDocumentRequest {
+  DocumentType document_name = 1;
+  string signed_key = 2;
+}
+
+// message EditDocumentRequest {
+//   string id = 1;
+//   string document_name = 2;
+//   string document_url = 3;
+//   string  signed_key = 4;
+// }
+
+message GetDocumentRequest {
+  string id = 1;
+  string  signed_key = 2;
+}
+
+message GetDocumentResponse {
+  Document response = 1;
+}
+
+message Document {
+  string id = 1;
+  DocumentType document_name = 2;
+  string expiration_date = 3;
+  string document_url = 4;
+}
+
+enum DocumentType {
+  ELECTRICITY_BILL = 0;
+  NIN = 1;
+  DRIVER_LICENCE = 2;
+  UTILITY_BILL = 3;
+}
+//kyc
+// message UpdateKycRequest {
+// string passport_photograph = 1;
+// string utility_bill = 2;
+// string house_address = 3;
+// string signature = 4;
+// string bvn = 5;
+// string means_of_identity = 6;
+// string passport_photograph = 7;
+// string customer_id = 8;
+// string signed_key = 9;
+// }
+
+// message UpdateKycResponse {
+//   string id = 1;
+// }
+
+// message DeleteKycRequest {
+//   string id = 1;
+//   string signed_key = 2;
+// }
+
+message BasicKycData {
+  string passport_photograph = 1;
+  // string utility_bill = 2;
+  string house_address = 2;
+  string signature = 3;
+  // string means_of_identity = 6;
+  // string passport_photograph = 7;
+  // string customer_id = 8;
+  // string signed_key = 9;
+  string validTill = 4;
+}
+
+message KycAddressApprovalRequest {
+  string customer_id = 1;
+  string signed_key = 2;
+}
+
+message KycDocApprovalRequest {
+  string customer_id = 1;
+  string document_id = 2;
+  string signed_key = 3;
+}
+
+message RejectKycAddressRequest {
+  string customer_id = 1;
+  string signed_key = 2;
+}
+
+message RejectKycDocRequest {
+  string customer_id = 1;
+  string document_id = 2;
+  string signed_key = 3;
+}
+
+message GetAddressRequest {
+  string signed_key  = 1;
+  string customer_id = 2;
+}
+
+message GetAddressResponse {
+  Address address = 1;
+}
+
+// message KycApprovalResponse {
+//   string kyc_request_id = 1;
+// }
+
+// message ApproveKycRequest {
+//   string kyc_request_id = 1;
+//   string  signed_key = 2;
+// }
+
+message RejectKycRequest {
+  string kyc_request_id = 1;
+  string  signed_key = 2;
+}
+
+message GetKycRequest {
+  string id = 1;
+  string  signed_key = 2;
+}
+
+message GetKycResponse {
+  Kyc response = 1;
+}
+
+message GetAllPendingApprovalKycRequest {
+  string  signed_key = 1;
+}
+
+message GetAllPendingApprovalKycResponse {
+  repeated PendingApprovalKyc response = 1;
+}
+
+message Kyc {
+  string id = 1;
+  repeated Document documents = 2;
+  Address address = 3;
+  string signature = 4;
+  string bvn = 5;
+  string passport_photograph = 6;
+  string kyc_level = 7;
+}
+
+message GetKycDataRequest {
+  string customer_id = 1;
+}
+
+message GetKycDataResponse {
+  Kyc kyc = 1;
+}
+
+message KycApproval {
+  string customer_id = 1;
+  string kyc_data = 2;
+}
+
+message PendingApprovalKyc {
+  string customer_id = 1;
+  repeated Document document_data = 2;
+  BasicKycData basic_kyc_data = 3;
+}
+
+message UpdateAddressRequest {
+  string customer_id = 1;
+  AddressUpdateData update_data = 2;
+  string signed_key = 3;
+}
+
+message kycUpdateRequest {
+  string customer_id = 1;
+  KycUpdateData update_data = 2;
+  string signed_key = 3;
+}
+message Address {
+  string id = 1;
+
+  string residential_address = 2;
+
+  string lga = 3;
+
+  string state_of_origin = 4;
+
+  string lga_of_origin = 5;
+
+  string city = 6;
+
+  string postal_code = 7;
+
+  string state = 8;
+
+  string country = 9;
+
+  // @Column({ enum: ['APPROVED', 'PENDING', 'REJECTED'], default: 'PENDING' })
+  VerificationStatus verification_status = 10;
+
+  Kyc kyc_data = 11;
+}
+
+enum VerificationStatus {
+  APPROVED = 0;
+  PENDING = 1;
+  REJECTED = 2;
+}
+
+message AddressUpdateData {
+  string residential_address = 1;
+  string lga = 2;
+  string city = 3;
+  string postal_code = 4;
+  string state = 5;
+  string state_of_origin = 6;
+  string lga_of_origin = 7;
+}
+
+message KycUpdateData {
+  string signature = 1;
+  string passport_photograph = 2;
+}
+//product
+message CreateCustomerProductRequest {
+  string product_id = 1;
+  string customer_id = 2;
+  ProductOptions product_options = 3;
+}
+message ProductOptions {
+  string account_number = 1;
+  string created_at = 2;
+}
+
+message CreateCustomerProductResponse {
+  string customer_product_id = 1;
+  string account_number = 2;
+}
+
+message DeleteCustomerProductRequest {
+  string id = 1;
+}
+
+message GetCustomerProductsRequest {
+  string customer_id = 1;
+}
+
+//message GetCustomerProductsResponse {
+//  repeated Product product = 1;
+//}
+
+message AccountProducts {
+  string product_id = 1;
+  string account_number = 2;
+  bool access_revoked = 3;
+  bool active = 4;
+  string effective_balance = 5;
+  string ledger_balance = 6;
+  string product_name = 7;
+  string product_type = 8;
+  string lien = 9;
+}

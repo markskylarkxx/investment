@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package com.neptune.cba;
+
+option java_multiple_files = true;
+option java_package = "com.neptune.cba.transaction.loan";
+
+service LoanService {
+  rpc disburseLoan(DisburseLoanRequest) returns (Response) {
+  }
+  rpc terminateLoan(TerminateLoanRequest) returns (Response) {
+  }
+  rpc repayLoan(RepayLoanRequest) returns (Response) {
+  }
+  rpc repaymentHistory(repaymentHistoryRequest) returns (LoanHistoryResponse) {
+  }
+  rpc loanAcura(LoanAcuraRequest) returns (Response) {
+  }
+
+}
+
+message DisburseLoanRequest {
+  string settlement_account = 1;
+  string loan_account =2;
+  float amount =3;
+  string narration =4;
+}
+message LoanAcuraRequest {
+  string settlement_account = 1;
+  string loan_account =2;
+  float principal_amount =3;
+  float interest_amount =4;
+}
+message TerminateLoanRequest {
+  string settlement_account = 1;
+  string loan_account =2;
+  float  accruedAmount =5;
+  string outstanding_amount =3;
+  string narration =4;
+}
+message RepayLoanRequest {
+  string settlement_account = 1;
+  string loan_account =2;
+  float principal_amount =3;
+  float interest_amount =4;
+  string narration =5;
+}
+message repaymentHistoryRequest {
+  string loan_account =1;
+}
+
+message Response {
+  string message = 1;
+  string code = 2;
+}
+message LoanHistoryResponse {
+  repeated LoanTransaction_history ledger_history = 1;
+}
+
+message LoanTransaction_history {
+  string accountnumber =1;
+  string bankname =2;
+  double bkbalance =3;
+  int32  idno =4;
+  string narration = 6;
+  string refno =7;
+  int32  rn =8;
+  float tranamount =9;
+  string trandate =10;
+  string valuedate =11;
+
+}

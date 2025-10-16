@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package com.neptune.cba;
+
+option java_multiple_files = true;
+option java_package = "com.neptune.cba.transaction.ledger";
+
+service LedgerService {
+  rpc history(LedgerHistoryRequest) returns (LedgerHistoryResponse) {
+  }
+  rpc intraLedger(IntraLedgerRequest) returns (IntraLedgerResponse) {
+  }
+}
+
+message LedgerHistoryRequest {
+  string acctNo = 1;
+  string fromdate =2;
+  string todate =3;
+  int32 page =4;
+  int32 pageSize = 5;
+}
+message IntraLedgerRequest {
+  string fromaccount = 1;
+  string toaccount =2;
+  double amount =3;
+  string transactionreference =4;
+  string narration = 5;
+}
+
+message IntraLedgerResponse {
+  string message = 1;
+  string code = 2;
+}
+message LedgerHistoryResponse {
+  repeated LedgerTransaction_history ledger_history = 1;
+  int64 totalItems = 2;
+  int64 totalPages = 3;
+  int64 currentPages = 4;
+}
+
+message LedgerTransaction_history {
+  string accountnumber =1;
+  string bankname =2;
+  double bkbalance =3;
+  int32  idno =4;
+  string narration = 6;
+  string refno =7;
+  int32  rn =8;
+  float  tranamount =9;
+  string trandate =10;
+  string valuedate =11;
+  string ledgeraccountnumber  = 12;
+
+}

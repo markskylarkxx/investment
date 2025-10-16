@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package com.neptune.cba;
+
+option java_multiple_files = true;
+option java_package = "com.neptune.cba.transaction.balance";
+
+service BalanceService {
+  rpc balance(BalanceRequest) returns (BalanceResponse) {
+  }
+  rpc bulk_balance(BulkBalanceRequest) returns (BulkBalanceResponse){
+  }
+  rpc glBalance(GlBalanceRequest) returns (GlBalanceResponse) {
+  }
+  rpc holdList(HoldListRequest) returns (HoldListResponse){ // new june 10
+  }
+  rpc releaseHold(releaseRequest) returns (releaseResponse){ // new june 10
+  }
+  rpc checkAuthCode(AuthCodeRequest) returns (AuthCodeResponse){
+
+  }
+}
+message AuthCodeRequest{
+  string auth_code = 1;
+}
+message AuthCodeResponse{
+  string message =1;
+}
+
+
+message releaseResponse{
+  string message =1;
+  string code = 2;
+
+}
+message releaseRequest{
+  string hold_id =1;
+}
+message HoldListRequest{
+  string account_number =1;
+}
+message Hold {
+  double amount = 1;
+  string reference =2;
+  string maturity =3;
+  string created_at =4;
+  string expire_at =5;
+  int64 id =6;
+}
+message HoldListResponse{
+  repeated Hold holds =1;
+}
+message BalanceRequest {
+  string account_number = 1;
+  string account_id =2;
+}
+
+message BulkBalanceRequest {
+  repeated BalanceRequest balanceRequest =1;
+  string acc_type =2;
+}
+message GlBalanceRequest {
+  string gl_code = 1;
+
+}
+
+message GlBalanceResponse{
+  double balance =5;
+}
+message BalanceResponse {
+  double effective_balance = 1;
+  double ledger_balance = 2;
+  double last_credit_amount =3;
+  string last_credit_date =4;
+  double hold_bal =5;
+  double last_debit_amount =6;
+  string last_debit_date =7;
+  double accured_interest = 8;
+  double accured_interest_overdrawn = 9;
+  double late_fess = 10;
+  string account_number =11;
+}
+
+message BulkBalanceResponse {
+  repeated BalanceResponse balanceResponse =1;
+}

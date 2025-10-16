@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package com.neptune.cba;
+
+option java_multiple_files = true;
+option java_package = "com.neptune.cba.transaction.channel";
+
+service TransactionChannelService {
+  rpc transaction_channel(EmptyChannel) returns (TransactionChannelResponse) {
+  }
+  rpc create_channel(TransactionChannel) returns (CreateTransactionChannelResponse) {
+  }
+  rpc delete_channel(DeleteChannelRequest) returns (DeleteChannelResponse){
+  }
+
+}
+
+message TransactionChannel {
+  string name =1;
+  string code =2;
+  string description =3;
+}
+
+message EmptyChannel {
+
+}
+
+message DeleteChannelRequest{
+  int64 id = 1;
+}
+message DeleteChannelResponse{
+  string message = 1;
+  string code = 2;
+}
+
+message CreateTransactionChannelResponse {
+  string message = 1;
+  string code = 2;
+}
+
+message TransactionChannelResponse {
+  repeated TransactionChannel transaction_channels = 1;
+}

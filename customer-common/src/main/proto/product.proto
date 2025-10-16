@@ -1,0 +1,632 @@
+syntax = "proto3";
+import "google/protobuf/timestamp.proto";
+
+package setup;
+service SetUpService {
+  rpc GetGlNodes(GetGlNodesRequest) returns (GetGlNodesResponse) {}
+  rpc GetLedger(GetLedgerRequest) returns (GetLedgerResponse){}
+  rpc GetLedgers(GetLedgersRequest) returns (GetLedgersResponse){}
+  rpc GetAccountChart(Empty) returns (AccountChartResponse){}
+  //    rpc DeleteLedger(DeleteLedgerRequest) returns (Empty) {}
+
+  rpc GetGlClass(GetGlClassRequest) returns (GetGlClassResponse) {}
+  //    rpc DeleteProduct(deleteProductRequest) returns (Empty) {}
+  //    rpc EditProduct(EditProductRequest) returns (Empty) {}
+  rpc GetProduct(GetProductRequest) returns (GetProductResponse){}
+  //    rpc CreateBranch(CreateBranchRequest) returns (CreateBranchResponse) {}
+  //    rpc DeleteBranch(DeleteBranchRequest) returns (Empty) {}
+  //    rpc EditBranch(EditBranchRequest) returns (Empty) {}
+  rpc GetBranch(GetBranchRequest) returns (GetBranchResponse) {}
+
+  rpc GetProductCharges(GetProductChargesRequest) returns (GetProductChargesResponse){}
+  rpc GetProductLedgers(GetProductLedgersRequest) returns (GetProductLedgersResponse){}
+
+
+  rpc GetBranches(Empty) returns (GetBranchesResponse){}
+
+  //    rpc DeleteCountry(DeleteCountryRequest) returns (Empty) {}
+  //    rpc EditCountry(EditCountryRequest) returns (Empty) {}
+  //    rpc GetCountry(GetCountryRequest) returns (GetCountryResponse) {}
+  //    rpc GetCountries(GetCountriesRequest) returns (GetCountriesResponse) {}
+
+  rpc GetGlType(GetGlTypeRequest) returns (GetGlTypeResponse) {}
+  rpc GetGlTypes(Empty) returns (GetGlTypesResponse) {}
+
+  rpc GetProductByIds(GetProductsById) returns (GetProductsResponse) {}
+  rpc GetProducts(GetProductsRequest) returns (GetProductsResponse) {}
+  //    rpc GetEmployee(GetEmployeeRequest) returns (GetEmployeeResponse) {} // new updated_at
+  rpc GetEmployee(GetEmployeeRequest) returns (GetEmployeeResponse) {} // new updated_at
+
+}
+
+message GetEmployeeRequest {
+  string data = 1;
+}
+message GetEmployeeResponse {
+  Employee response = 1;
+}
+message CreateProductResponse {
+  string id = 1;
+}
+
+//  message deleteProductRequest {
+//    string id = 1;
+//    string  signed_key = 2;
+//  }
+
+//  message EditProductRequest {
+//    string id = 1;
+//    string product_name = 2;
+//    repeated string charges = 3;
+//  }
+
+message GetProductRequest {
+  string id = 1;
+}
+
+message GetProductByCodeRequest {
+  string product_code = 1;
+}
+
+message GetProductsResponse {
+  repeated Product products = 1;
+  int32 total_page_size = 2;
+  int32 total_items = 3;
+}
+
+message GetProductsRequest {
+  GetProductFilter filter = 1;
+  string page = 2;
+  string size = 3;
+}
+
+message SearchProductRequest {
+  string data = 1;
+}
+
+message GetProductResponse {
+  Product product = 1;
+}
+
+message GetProductsById {
+  repeated string product_ids = 1;
+}
+
+message GetProductChargesRequest {
+  string product_id = 1;
+}
+
+message DeleteProductChargesRequest {
+  string product_id = 1;
+  repeated string charges = 2;
+}
+
+message GetProductChargesResponse {
+  repeated Charge charges = 1;
+}
+
+message GetProductLedgersRequest {
+  string product_id = 1;
+}
+
+message GetProductLedgersResponse {
+  repeated Ledger ledgers = 1;
+}
+
+message Product {
+  string  id = 1;
+  string product_name = 2;
+  string created_by = 3;
+  string product_code = 4;
+  string interest_rate = 5;
+  repeated Ledger ledgers = 6;
+  repeated Charge charges =7;
+  ProductConfig product_config  = 8;
+  string product_type = 9;
+  string created_at = 10;
+  string updated_at = 11;
+  string description = 12;
+  string credit_interest = 13;
+  string debit_interest = 14;
+  string short_name = 15;
+}
+
+message ProductConfig {
+  string allow_detail_check = 1;
+  string lock_status = 2;
+  string default_rate = 3;
+  string penal_rate = 4;
+  string minimum_investment = 5;
+  string minimum_tenor = 6;
+  string minimum_deposit = 7;
+  string product_group_days = 8;
+  string product_group = 9;
+  string auto_top_up = 10;
+  string allow_lock_increase = 11;
+  string auto_top_up_frequency = 12;
+  string allow_history_check = 13;
+}
+
+//enum ProductTypeEnum {
+//  SAVINGS = 1; ;// New Update
+//  CURRENT = 2; ;// New Update
+//  LOAN = 3; ;// New Update
+//  TERMS_DEPOSIT = 4; ;// New Update
+//  CORPORATE = 5; ;// New Update
+//}
+
+message GetProductFilter {
+  string product_name = 1;
+  string product_code = 2;
+  string interest_rate = 3;
+}
+
+message CreateChargeRequest {
+  string charge_name = 1;
+  string product_id = 2;
+  string charge_basis = 3;
+  string charge_amount = 4;
+  string liquidation_mode = 5;
+  string liquidation_period = 6;
+  string gl_class_id = 7;
+  string charge_category = 8;
+  string charge_type = 9;
+  string product_type = 10; ;// New Update
+  string created_by = 11;
+}
+
+message CreateChargeResponse {
+  string id = 1;
+}
+message DeleteChargeRequest {
+  string charge_id = 1;
+}
+message GetChargeRequest {
+  string charge_id = 1;
+}
+message GetChargeResponse {
+  Charge response = 1;
+}
+message GetChargesResponse {
+  repeated Charge response = 1;
+}
+message Charge {
+  string id = 1;
+  string charge_name = 2;
+  string charge_code = 3;
+  string charge_basis = 4;
+  string charge_amount = 5;
+  string liquidation_mode = 6;
+  string liquidation_period = 7;
+  string created_by = 8;
+  string charge_category = 9;
+  string charge_type = 10;
+  string product_type = 11;
+  string ledger_code = 12; // New Update
+  Ledger ledger = 13;  // New Update
+}
+
+
+message GetGlNodesRequest {
+  string page = 1;
+  string size = 2;
+}
+
+message GetGlNodesResponse {
+  repeated GlNode response = 1;
+  int32 total_page_size = 2;
+  int32 total_items = 3;
+}
+
+message GetGlTypesResponse {
+  repeated GlType response = 1;
+}
+
+message GetGlTypeRequest {
+  string id = 1;
+}
+
+message GetGlTypeResponse {
+  GlType response = 1;
+}
+
+message GetGlClassesRequest{
+  string page = 1;
+  string size = 2;
+}
+
+message GetGlClassesResponse {
+  repeated GlClass response = 1;
+  int32 total_page_size = 2;
+  int32 total_items = 3;
+}
+
+
+
+
+message GetGlClassRequest {
+  string id = 1;
+}
+
+message GetGlClassResponse {
+  GlClass gl_class = 1;
+}
+
+message CreateLedgerRequest {
+  string ledger_name = 1;
+  string product_id = 2;
+  string gl_class_id = 3;
+}
+
+message CreateLedgerResponse {
+  string id = 1;
+}
+
+message GetLedgerRequest {
+  string id = 1;
+}
+
+message SearchLedgerRequest {
+  string data = 1;
+}
+
+message GetNodeClassesOrTypeNodeRequest {
+  glTypeStringOrGlNodeString category = 1;
+  string id = 2;
+}
+
+message GetNodeClassesOrTypeNodeResponse {
+  repeated ShortenedGlNodeData gl_node = 1;
+  repeated ShortenedGlClassData gl_class = 2;
+}
+
+message GetLedgerResponse {
+  Ledger ledger = 1;
+}
+
+message GetLedgersRequest {
+  GetLedgersFilter filter = 1;
+  string page = 2;
+  string size = 3;
+}
+
+message GetLedgersResponse {
+  repeated Ledger ledgers = 1;
+  int32 total_page_size = 2;
+  int32 total_items = 3;
+}
+
+//  message DeleteLedgerRequest {
+//    string id = 1;
+//  }
+
+message Empty {}
+
+message GlNode {
+  string id = 1;
+  string node_name = 2;
+  string created_by = 3;
+  Branch branch = 4;
+  GlType gl_type = 5;
+  Country country = 6;
+  string created_at = 7;
+  string updated_at = 8;
+}
+
+message GlClass {
+  string id = 1;
+  string class_name = 2;
+  string created_by = 3;
+  string gl_class_code = 4;
+  GlNode gl_node = 5;
+  Branch branch = 6;
+  string created_at = 7;
+  string updated_at = 8;
+}
+
+message GlType {
+  string id = 1;
+  string gl_type_name = 2;
+  string created_by = 3;
+  string gl_type_code = 4;
+  string created_at = 5;
+  string updated_at = 6;
+}
+
+message Ledger {
+  Product product = 1;
+  string ledger_name = 2;
+  string total_debit_balance = 3;
+  string total_credit_balance = 4;
+  GlClass gl_class = 5;
+  string id = 6;
+  string ledger_code = 7;
+  string created_at = 8;
+  string updated_at = 9;
+}
+
+message AccountChartResponse {
+  repeated AccountChartResponseObject response = 1;
+}
+
+message AccountChartResponseObject  {
+  string account_type = 1;
+  string account_number = 2;
+  string ledger_type = 3;
+  string node_name = 4;
+  string description = 5;
+}
+
+message StringOrGlType {
+  oneof value {
+    string str_value = 1;
+    GlType user_value = 2;
+  }
+}
+
+enum glTypeStringOrGlNodeString {
+  gl_type = 0;
+  gl_node = 1;
+}
+
+message ShortenedGlNodeData {
+  string id = 1;
+  string node_name = 2;
+  string created_by = 3;
+}
+
+message ShortenedGlClassData {
+  string id = 1;
+  string class_name = 2;
+  string created_by = 3;
+}
+
+message LedgerUpdateData {
+  string ledger_name = 1;
+}
+
+message GetLedgersFilter {
+  string ledger_name = 1;
+}
+
+//  message CreateBranchRequest {
+//    string branch_name = 1;
+//    string country = 2;
+//    string city = 3;
+//    string address = 4;
+//    string email = 5;
+//    string  telephone_number = 6;
+//  }
+
+message CreateBranchResponse {
+  string id = 1;
+}
+
+//  message DeleteBranchRequest {
+//    string id = 1;
+//    string signed_key = 2;
+//  }
+
+//  message EditBranchRequest {
+//    string id = 1;
+//    string branch_name = 2;
+//    string  signed_key = 3;
+//  }
+
+message GetBranchRequest {
+  string id = 1;
+  string  signed_key = 2;
+}
+
+message GetBranchResponse {
+  Branch response = 1;
+}
+
+message GetBranchesResponse {
+  repeated Branch response = 1;
+}
+
+message Branch {
+  string id = 1;
+  string branch_name = 2;
+  Country country = 3;
+  string city = 4;
+  string address = 5;
+  string created_at = 6;
+  string updated_at = 7;
+}
+
+
+
+
+//  message DeleteCountryRequest {
+//    string id = 1;
+//    string signed_key = 2;
+//  }
+
+//  message EditCountryRequest {
+//    string id = 1;
+//    string country_name = 2;
+//    string  signed_key = 3;
+//  }
+
+//  message GetCountryRequest {
+//    string id = 1;
+//    string  signed_key = 2;
+//  }
+
+message GetCountryResponse {
+  Country response = 1;
+}
+
+//  message GetCountriesRequest {
+//    string  signed_key = 1;
+//  }
+//
+//  message GetCountriesResponse {
+//    repeated Country response = 1;
+//  }
+
+message Country {
+  string id = 1;
+  string country_name = 2;
+  string region = 3;
+  repeated State states = 4;
+  string currency = 5;
+}
+
+message CreateStateRequest {
+  string state_name = 1;
+  string description = 2;
+  string country_id = 3;
+}
+
+message CreateStateResponse {
+  string id = 1;
+}
+
+message DeleteStateRequest {
+  string state_id = 1;
+}
+
+
+message GetStateRequest {
+  string state_id = 1;
+}
+
+message GetStateResponse {
+  State response = 1;
+}
+
+
+message GetStatesResponse {
+  repeated State response = 1;
+}
+
+message State {
+  string id = 1;
+  string state_name = 2;
+  string description = 3;
+  Country country = 4;
+  string created_at = 5;
+  string updated_at = 6;
+}
+
+
+
+
+message Supervision {
+  string id = 1;
+  string description = 2;
+  Employee supervisor = 3;
+  repeated Employee supervisees = 4;
+  //        Department department = 5;
+  string created_at = 6;
+  string updated_at = 7;
+}
+
+
+message Authorization {
+  string id = 1;
+  AuthEnum authorization_type = 2;
+  repeated Employee employee = 3;
+  Country country = 4;
+  //    Department department = 5;
+  string description = 6;
+  string created_at = 7;
+  string updated_at = 8;
+}
+enum AuthEnum {
+  Initiator = 0;
+  Authorizer = 1;
+  Approval = 2;
+}
+
+//  message Privilege {
+//    string id = 1;
+//    Employee employee = 2;
+//    SubMenu sub_menu = 3;
+//    Menu menu = 4;
+//    string privilege = 5;
+//    string created_at = 6;
+//    string updated_at = 7;
+//    string access_level = 8;
+//  }
+//  message Department {
+//    string id = 1;
+//    string department_name = 2;
+//    string description = 3;
+//    string created_at = 4;
+//    string updated_at = 5;
+////    repeated Menu menus  = 6;
+//  }
+//  message Menu {
+//    string id = 1;
+//    string menu_name = 2;
+//    string description = 3;
+//    repeated Department departments = 4;
+//    repeated SubMenu sub_menus = 5;
+//    repeated Privilege menu_privileges = 6;
+//    string created_at = 7;
+//    string updated_at = 8;
+//  }
+//  message SubMenu {
+//    string id = 1;
+//    string sub_menu_name = 2;
+//    string description = 3;
+//    SubMenu menu = 4;
+//    repeated Privilege sub_menu_privileges = 5;
+//    string created_at = 6;
+//    string updated_at = 7;
+//  }
+
+
+//  message GetEmployeeRequest {
+//    string data = 1;
+//  }
+//  message GetEmployeeResponse {
+//    Employee response = 1;
+//  }
+message Employee {
+  string id = 1;
+  string first_name = 2;
+  string phone_number = 3;
+  string email = 4;
+  string last_name = 5;
+  ////    repeated Department departments = 6;
+  string date_of_birth = 7;
+  string sex = 8;
+  ////    repeated Privilege employee_privileges = 9;
+  repeated Supervision supervisions = 10;
+  ////    repeated Supervision supervisor_role = 11;
+  string authorization_level = 12; // SUn 17 June 2025
+  //    string role = 13;
+  bool has_posting_right = 14;
+  Limit limit = 15;
+  //    string created_at = 16;
+  //    string updated_at = 17;
+  //    string deleted_at = 18;
+  ////    Ledger accessible_lsedger = 19;
+  //  AuthAndApprovalData approval_data = 20;// May 27
+  //  AuthAndApprovalData authorizer_data = 21;// May 27
+  bool can_force_post = 23;
+  bool is_available = 24; // 2025/09/08
+}
+
+message Limit {
+  string id = 1;
+  string currency = 2;
+  string description = 3;
+  string deposit_debit_limit = 4;
+  string loan_debit_limit = 5;
+  string gl_debit_limit = 6;
+  string deposit_credit_limit = 7;
+  string loan_credit_limit = 8;
+  string gl_credit_limit = 9;
+  Employee employee = 10;
+  string created_at = 11;
+  string updated_at = 12;
+}
+
+
+

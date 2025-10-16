@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.neptune.cba;
+
+option java_multiple_files = true;
+option java_package = "com.neptune.cba.transaction";
+
+service VersionService {
+  rpc version(VersionRequest) returns (VersionResponse) {
+  }
+}
+
+message VersionRequest {
+  string message = 1;
+}
+
+message VersionResponse {
+  string message = 1;
+}

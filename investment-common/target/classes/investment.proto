@@ -1,0 +1,260 @@
+syntax = "proto3";
+
+package com.neptune.cba;
+
+option java_multiple_files = true;
+option java_package = "com.neptune.cba.investment";
+
+//expose all
+  service InvestmentService {
+  rpc allInvestment(AllInvestmentRequest) returns (HistoryResponse) { //exposeable
+  }
+  rpc bookInvestment(BookInvestmentRequest) returns (GeneralResponse) { //exposeable
+  }
+  rpc disburseInvestment(DisburseInvestmentRequest) returns (GeneralResponse) { //exposeable
+  }
+  rpc calInterest(CalInterestRequest) returns (CalInterestResponse) { //exposeable
+  } // tis is new, expose this as well.
+  rpc terminateInvestment(TerminateInvestmentRequest) returns (GeneralResponse) { //exposeable
+  }
+  rpc updateInvestment(UpdateInvestmentRequest) returns (GeneralResponse) { // exposeable
+  }
+  rpc allCustomerInvestment(CustomerInvestmentRequest) returns (HistoryResponse) { //exposeable
+  }
+
+  rpc getPeriodList(PeriodListRequest) returns (PeriodListResponse) {//exposeable
+  }
+  rpc investmentDetails(InvestmentDetailsRequest) returns (InvestmentDetailsResponse) {//exposeable
+  }
+  rpc investmentAccruals(investmentAccrualsRequest) returns (investmentAccrualsResponse){//end of day
+  }
+
+  rpc migrage(migrateRequest) returns (migrateResponse){
+  }
+
+
+  rpc invAccuralStatus(AccuralStatusRequest) returns (Response){
+  }
+
+  rpc getAccrualsByDate(AccrualsByDateRequest) returns (AccrualsByDateResponse){
+  } // june 30 2025
+}
+message AccrualsByDateRequest{
+  string date =1;
+  int32 page =2;
+  int32 pageSize = 3;
+}
+message AccrualsByDateResponse {
+  repeated Accrual accruals = 1;
+  int64 totalItems = 2;
+  int64 totalPages = 3;
+  int64 currentPages = 4;
+}
+
+message Accrual {
+    string tdAccount = 1;
+    double interest =2;
+}
+message migrateRequest {
+
+}
+message AccuralStatusRequest {
+  string requestId =1;
+}
+message Response {
+  string message = 1;
+  string code = 2;
+}
+message migrateResponse{
+  string code =1;
+}
+
+
+message AllInvestmentRequest {
+  string identifier=1;
+  string fromdate =2;
+  string todate =3;
+  int32 page =5;
+  int32 pageSize = 6;
+}
+message CustomerInvestmentRequest {
+  string customer_id = 1;
+  string narration =4;
+  string fromdate =2;
+  string todate =3;
+  int32 page =5;
+  int32 pageSize = 6;
+}
+message PeriodListRequest {
+
+}
+message PeriodListResponse {
+    repeated  period periods =1;
+}
+message period {
+  string code =1;
+  string frequency = 2;
+}
+
+message BookInvestmentRequest { // changed
+  string account_number =1;
+  string investment_reason =2; //investmentReason
+  string full_name =3;
+  string product_name =4;
+  string product_terms = 6; //period
+  int32 tenor=22; //tenor
+  string top_up_frequency =7; //topupfrequency
+  string start_date =8; //startdate
+  string maturity_date =9; //maturitydate
+  string interest_rate =10;
+  float  amount =11; //investmentAmount
+  string customer_id = 13;
+  string settlement_account =14; //accountnumber
+  string product_code = 15; //productcode
+  string employee_id =16;
+  string branch = 17;
+  string payment_mode = 18;
+  string mandate_option = 19;
+  string clearing_bank =20;
+  string cheque_no = 21;
+  bool lockinvestment=23;
+  bool isechannel =24;
+  string rsm = 25;
+  bool is_up_front =26;
+  bool allow_monthly_interest = 27;
+
+}
+message CalInterestRequest {
+  string product_terms = 1;
+  int32 top_up_frequency =2;
+  string start_date =3;
+  string maturity_date =4;
+  int32 interest_rate =5;
+  double  amount =6;
+  int64 product_group_days =7;
+  bool has_freq = 8;
+  bool isechannel =9;
+  bool is_upfront =10;
+}
+
+message TerminateInvestmentRequest {
+  string customer_id =1;
+  string settlement_account = 2;
+  string td_account =3;
+  bool isechannel =4;
+}
+
+message DisburseInvestmentRequest {
+  double amount =1;
+  string settlement_account = 2;
+  string td_account =3;
+  string customer_id =4;
+  bool isechannel =5;
+  string eid = 6;
+}
+message  CalInterestResponse {
+  double interest =1;
+  double withhold_tax =2;
+  double payoutAmt = 3;
+  double totalInvestmentAmt =4;
+  string date_due = 5;
+  double maturityAmt =6;
+
+
+}
+message UpdateInvestmentRequest {
+  string customer_id =1;
+  string td_account =2;
+  string product_terms = 3;
+  string top_up_frequency =4;
+  double amount =6;
+  bool isechannel =5;
+}
+
+message HistoryResponse {
+  repeated Investment_history history = 1;
+  int64 totalItems = 2;
+  int64 totalPages = 3;
+  int64 currentPages = 4;
+  string code = 5;
+  string message = 6;
+}
+
+message Investment_history {
+  string account_number =1;
+  string investment_reason =2;
+  string full_name =3;
+  string product_name =4;
+  string product_terms = 6;
+  string top_up_frequency =7;
+  string start_date =8;
+  string maturity_date =9;
+  string interest_rate =10;
+  double current_bal =11;
+  double principal_duel =12;
+  double interest_due = 13;
+  double withholding_tax =14;
+  double total_payout =15;
+  string settlement_account = 16;
+  string customer_id = 17;
+  string status  = 18;
+  string product_code =19;
+  double td_amount =20;
+}
+
+message InvestmentDetailsRequest {
+  string customer_id =1;
+  string td_account =2;
+  bool isechannel =3;
+}
+message InvestmentDetailsResponse {
+  string account_number =1;
+  string investment_reason =2;
+  string full_name =3;
+  string product_name =4;
+  string product_terms = 6;
+  string top_up_frequency =7;
+  string start_date =8;
+  string maturity_date =9;
+  string interest_rate =10;
+  double current_bal =11;
+  double principal_duel =12;
+  double interest_due = 13;
+  double withholding_tax =14;
+  double total_payout =15;
+  string settlement_account = 16;
+  string customer_id = 17;
+  string status  = 18;
+  string product_code =19;
+  string rsm =20;
+  string branch =21;
+  string open_date =22;
+  string last_deposit_date =23;
+  double last_deposit_amount =24;
+  double margin = 25;
+  double holds =26;
+
+  double accured_interest =27;
+  double perdiem =28;
+  string accurued_through =29;
+  string lockstatus = 30;
+  string contract =31;
+  bool is_upfront =32;
+
+
+}
+message emptyInvRequest {
+
+}
+message GeneralResponse  {
+  string code =1;
+  string message = 2;
+}
+
+message investmentAccrualsRequest{
+  string eod =1;
+  bool isEom =2;
+}
+message investmentAccrualsResponse{
+  string message =1;
+}
