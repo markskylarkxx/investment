@@ -10,8 +10,9 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  * </pre>
  */
 @javax.annotation.Generated(
-    value = "by gRPC proto compiler (version 1.35.0)",
+    value = "by gRPC proto compiler (version 1.51.0)",
     comments = "Source: customers.proto")
+@io.grpc.stub.annotations.GrpcGenerated
 public final class CustomerServiceGrpc {
 
   private CustomerServiceGrpc() {}

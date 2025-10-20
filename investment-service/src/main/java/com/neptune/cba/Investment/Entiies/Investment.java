@@ -1,10 +1,10 @@
 package com.neptune.cba.Investment.Entiies;
 
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 
-import javax.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
 

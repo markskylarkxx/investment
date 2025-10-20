@@ -3,6 +3,7 @@ package com.neptune.cba.Investment.Repositories;
 import com.neptune.cba.Investment.Entiies.Transaction;
 
 //import com.neptune.grpc.entities.TransactionType;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -10,10 +11,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Date;
 import java.util.List;
 
+
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 
     List<Transaction> findByAccountnumber(String accountnumber);
-    List<Transaction> findByAccountnumberAndValuedate(String accountnumber, String valuedate);
+  //  List<Transaction> findByAccountnumberAndValuedate(String accountnumber, Date valuedate);
 
     List<Transaction> findByAccountnumberAndTrandateBetween(String accountnumber, Date from, Date to);
     List<Transaction> findByAccountnumberAndTrandateBetweenAndTransactionType(String accountnumber, Date from, Date to, Transaction.TransactionType transactionType);

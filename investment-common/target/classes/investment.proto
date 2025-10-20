@@ -150,7 +150,7 @@ message DisburseInvestmentRequest {
   string td_account =3;
   string customer_id =4;
   bool isechannel =5;
-  string eid = 6;
+  string eid = 6; //new sept 3
 }
 message  CalInterestResponse {
   double interest =1;

@@ -5,8 +5,9 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
 /**
  */
 @javax.annotation.Generated(
-    value = "by gRPC proto compiler (version 1.35.0)",
+    value = "by gRPC proto compiler (version 1.51.0)",
     comments = "Source: investment.proto")
+@io.grpc.stub.annotations.GrpcGenerated
 public final class InvestmentServiceGrpc {
 
   private InvestmentServiceGrpc() {}

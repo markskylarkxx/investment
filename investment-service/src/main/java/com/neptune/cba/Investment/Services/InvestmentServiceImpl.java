@@ -11,17 +11,17 @@ import com.neptune.cba.Investment.Requests.SetupRequest;
 import com.neptune.cba.Investment.Requests.TransactionRequest;
 import com.neptune.cba.investment.*;
 import com.neptune.cba.transaction.balance.BalanceResponse;
-import com.neptune.cba.transaction.debit_credit.DebitCreditResponse;
 import customers.Customers;
 import io.grpc.protobuf.StatusProto;
 import io.grpc.stub.StreamObserver;
-import net.devh.boot.grpc.server.service.GrpcService;
+//import net.devh.boot.grpc.server.service.GrpcService;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
 import setup.ProductOuterClass;
 
 import java.text.ParseException;
@@ -33,7 +33,8 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 
-@GrpcService
+//@GrpcService
+@Service
 public class InvestmentServiceImpl extends InvestmentServiceGrpc.InvestmentServiceImplBase {
 
     private final RabbitTemplate rabbitTemplate;
@@ -74,6 +75,8 @@ public class InvestmentServiceImpl extends InvestmentServiceGrpc.InvestmentServi
         this.transactionRequest = transactionRequest;
         this.setupRequest = setupRequest;
         this.customerServiceRequest = customerServiceRequest;
+        System.out.println("=== INVESTMENT GRPC SERVICE CONSTRUCTOR CALLED ===");
+
     }
 
     @Override

@@ -56,11 +56,19 @@ public interface DisburseInvestmentRequestOrBuilder extends
   boolean getIsechannel();
 
   /**
+   * <pre>
+   *new sept 3
+   * </pre>
+   *
    * <code>string eid = 6;</code>
    * @return The eid.
    */
   java.lang.String getEid();
   /**
+   * <pre>
+   *new sept 3
+   * </pre>
+   *
    * <code>string eid = 6;</code>
    * @return The bytes for eid.
    */

@@ -4,6 +4,8 @@ package com.neptune.cba;
 
 option java_multiple_files = true;
 option java_package = "com.neptune.cba.transaction.channel";
+option java_outer_classname = "TransactionChannelProto";
+
 
 service TransactionChannelService {
   rpc transaction_channel(EmptyChannel) returns (TransactionChannelResponse) {

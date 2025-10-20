@@ -33,96 +33,6 @@ private static final long serialVersionUID = 0L;
   getUnknownFields() {
     return this.unknownFields;
   }
-  private CalInterestRequest(
-      com.google.protobuf.CodedInputStream input,
-      com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-      throws com.google.protobuf.InvalidProtocolBufferException {
-    this();
-    if (extensionRegistry == null) {
-      throw new java.lang.NullPointerException();
-    }
-    com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-        com.google.protobuf.UnknownFieldSet.newBuilder();
-    try {
-      boolean done = false;
-      while (!done) {
-        int tag = input.readTag();
-        switch (tag) {
-          case 0:
-            done = true;
-            break;
-          case 10: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            productTerms_ = s;
-            break;
-          }
-          case 16: {
-
-            topUpFrequency_ = input.readInt32();
-            break;
-          }
-          case 26: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            startDate_ = s;
-            break;
-          }
-          case 34: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            maturityDate_ = s;
-            break;
-          }
-          case 40: {
-
-            interestRate_ = input.readInt32();
-            break;
-          }
-          case 49: {
-
-            amount_ = input.readDouble();
-            break;
-          }
-          case 56: {
-
-            productGroupDays_ = input.readInt64();
-            break;
-          }
-          case 64: {
-
-            hasFreq_ = input.readBool();
-            break;
-          }
-          case 72: {
-
-            isechannel_ = input.readBool();
-            break;
-          }
-          case 80: {
-
-            isUpfront_ = input.readBool();
-            break;
-          }
-          default: {
-            if (!parseUnknownField(
-                input, unknownFields, extensionRegistry, tag)) {
-              done = true;
-            }
-            break;
-          }
-        }
-      }
-    } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-      throw e.setUnfinishedMessage(this);
-    } catch (java.io.IOException e) {
-      throw new com.google.protobuf.InvalidProtocolBufferException(
-          e).setUnfinishedMessage(this);
-    } finally {
-      this.unknownFields = unknownFields.build();
-      makeExtensionsImmutable();
-    }
-  }
   public static final com.google.protobuf.Descriptors.Descriptor
       getDescriptor() {
     return com.neptune.cba.investment.Investment.internal_static_com_neptune_cba_CalInterestRequest_descriptor;
@@ -341,22 +251,22 @@ private static final long serialVersionUID = 0L;
   @java.lang.Override
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
-    if (!getProductTermsBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(productTerms_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 1, productTerms_);
     }
     if (topUpFrequency_ != 0) {
       output.writeInt32(2, topUpFrequency_);
     }
-    if (!getStartDateBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(startDate_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 3, startDate_);
     }
-    if (!getMaturityDateBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(maturityDate_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 4, maturityDate_);
     }
     if (interestRate_ != 0) {
       output.writeInt32(5, interestRate_);
     }
-    if (amount_ != 0D) {
+    if (java.lang.Double.doubleToRawLongBits(amount_) != 0) {
       output.writeDouble(6, amount_);
     }
     if (productGroupDays_ != 0L) {
@@ -371,7 +281,7 @@ private static final long serialVersionUID = 0L;
     if (isUpfront_ != false) {
       output.writeBool(10, isUpfront_);
     }
-    unknownFields.writeTo(output);
+    getUnknownFields().writeTo(output);
   }
 
   @java.lang.Override
@@ -380,24 +290,24 @@ private static final long serialVersionUID = 0L;
     if (size != -1) return size;
 
     size = 0;
-    if (!getProductTermsBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(productTerms_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, productTerms_);
     }
     if (topUpFrequency_ != 0) {
       size += com.google.protobuf.CodedOutputStream
         .computeInt32Size(2, topUpFrequency_);
     }
-    if (!getStartDateBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(startDate_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, startDate_);
     }
-    if (!getMaturityDateBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(maturityDate_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(4, maturityDate_);
     }
     if (interestRate_ != 0) {
       size += com.google.protobuf.CodedOutputStream
         .computeInt32Size(5, interestRate_);
     }
-    if (amount_ != 0D) {
+    if (java.lang.Double.doubleToRawLongBits(amount_) != 0) {
       size += com.google.protobuf.CodedOutputStream
         .computeDoubleSize(6, amount_);
     }
@@ -417,7 +327,7 @@ private static final long serialVersionUID = 0L;
       size += com.google.protobuf.CodedOutputStream
         .computeBoolSize(10, isUpfront_);
     }
-    size += unknownFields.getSerializedSize();
+    size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
   }
@@ -453,7 +363,7 @@ private static final long serialVersionUID = 0L;
         != other.getIsechannel()) return false;
     if (getIsUpfront()
         != other.getIsUpfront()) return false;
-    if (!unknownFields.equals(other.unknownFields)) return false;
+    if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
 
@@ -489,7 +399,7 @@ private static final long serialVersionUID = 0L;
     hash = (37 * hash) + IS_UPFRONT_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
         getIsUpfront());
-    hash = (29 * hash) + unknownFields.hashCode();
+    hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
   }
@@ -606,18 +516,13 @@ private static final long serialVersionUID = 0L;
 
     // Construct using com.neptune.cba.investment.CalInterestRequest.newBuilder()
     private Builder() {
-      maybeForceBuilderInitialization();
+
     }
 
     private Builder(
         com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
       super(parent);
-      maybeForceBuilderInitialization();
-    }
-    private void maybeForceBuilderInitialization() {
-      if (com.google.protobuf.GeneratedMessageV3
-              .alwaysUseFieldBuilders) {
-      }
+
     }
     @java.lang.Override
     public Builder clear() {
@@ -759,7 +664,7 @@ private static final long serialVersionUID = 0L;
       if (other.getIsUpfront() != false) {
         setIsUpfront(other.getIsUpfront());
       }
-      this.mergeUnknownFields(other.unknownFields);
+      this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
     }
@@ -774,17 +679,80 @@ private static final long serialVersionUID = 0L;
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      com.neptune.cba.investment.CalInterestRequest parsedMessage = null;
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
       try {
-        parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              productTerms_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 10
+            case 16: {
+              topUpFrequency_ = input.readInt32();
+
+              break;
+            } // case 16
+            case 26: {
+              startDate_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 26
+            case 34: {
+              maturityDate_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 34
+            case 40: {
+              interestRate_ = input.readInt32();
+
+              break;
+            } // case 40
+            case 49: {
+              amount_ = input.readDouble();
+
+              break;
+            } // case 49
+            case 56: {
+              productGroupDays_ = input.readInt64();
+
+              break;
+            } // case 56
+            case 64: {
+              hasFreq_ = input.readBool();
+
+              break;
+            } // case 64
+            case 72: {
+              isechannel_ = input.readBool();
+
+              break;
+            } // case 72
+            case 80: {
+              isUpfront_ = input.readBool();
+
+              break;
+            } // case 80
+            default: {
+              if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                done = true; // was an endgroup tag
+              }
+              break;
+            } // default:
+          } // switch (tag)
+        } // while (!done)
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        parsedMessage = (com.neptune.cba.investment.CalInterestRequest) e.getUnfinishedMessage();
         throw e.unwrapIOException();
       } finally {
-        if (parsedMessage != null) {
-          mergeFrom(parsedMessage);
-        }
-      }
+        onChanged();
+      } // finally
       return this;
     }
 
@@ -1265,7 +1233,18 @@ private static final long serialVersionUID = 0L;
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return new CalInterestRequest(input, extensionRegistry);
+      Builder builder = newBuilder();
+      try {
+        builder.mergeFrom(input, extensionRegistry);
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(builder.buildPartial());
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(e)
+            .setUnfinishedMessage(builder.buildPartial());
+      }
+      return builder.buildPartial();
     }
   };
 

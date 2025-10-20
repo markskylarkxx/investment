@@ -3,175 +3,1630 @@
 
 package com.neptune.cba.transaction.type;
 
-public final class Transactiontype {
-  private Transactiontype() {}
-  public static void registerAllExtensions(
-      com.google.protobuf.ExtensionRegistryLite registry) {
+/**
+ * Protobuf type {@code com.neptune.cba.TransactionType}
+ */
+public final class TransactionType extends
+    com.google.protobuf.GeneratedMessageV3 implements
+    // @@protoc_insertion_point(message_implements:com.neptune.cba.TransactionType)
+    TransactionTypeOrBuilder {
+private static final long serialVersionUID = 0L;
+  // Use TransactionType.newBuilder() to construct.
+  private TransactionType(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+    super(builder);
+  }
+  private TransactionType() {
+    name_ = "";
+    code_ = "";
+    description_ = "";
+    ledgerId_ = "";
+    type_ = "";
+    children_ = java.util.Collections.emptyList();
   }
 
-  public static void registerAllExtensions(
-      com.google.protobuf.ExtensionRegistry registry) {
-    registerAllExtensions(
-        (com.google.protobuf.ExtensionRegistryLite) registry);
+  @java.lang.Override
+  @SuppressWarnings({"unused"})
+  protected java.lang.Object newInstance(
+      UnusedPrivateParameter unused) {
+    return new TransactionType();
   }
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_com_neptune_cba_TransactionType_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_com_neptune_cba_TransactionType_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_com_neptune_cba_Empty_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_com_neptune_cba_Empty_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_com_neptune_cba_DeleteTypeRequest_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_com_neptune_cba_DeleteTypeRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_com_neptune_cba_DeleteTypeResponse_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_com_neptune_cba_DeleteTypeResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_com_neptune_cba_UpdateTypeRequest_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_com_neptune_cba_UpdateTypeRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_com_neptune_cba_UpdateTypeResponse_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_com_neptune_cba_UpdateTypeResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_com_neptune_cba_AddChildRequest_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_com_neptune_cba_AddChildRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_com_neptune_cba_AddChildResponse_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_com_neptune_cba_AddChildResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_com_neptune_cba_CreateTransactionResponse_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_com_neptune_cba_CreateTransactionResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_com_neptune_cba_TransactionTypeResponse_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_com_neptune_cba_TransactionTypeResponse_fieldAccessorTable;
 
-  public static com.google.protobuf.Descriptors.FileDescriptor
+  @java.lang.Override
+  public final com.google.protobuf.UnknownFieldSet
+  getUnknownFields() {
+    return this.unknownFields;
+  }
+  public static final com.google.protobuf.Descriptors.Descriptor
       getDescriptor() {
-    return descriptor;
-  }
-  private static  com.google.protobuf.Descriptors.FileDescriptor
-      descriptor;
-  static {
-    java.lang.String[] descriptorData = {
-      "\n\025transactiontype.proto\022\017com.neptune.cba" +
-      "\"\314\001\n\017TransactionType\022\014\n\004name\030\001 \001(\t\022\014\n\004co" +
-      "de\030\002 \001(\t\022\023\n\013description\030\003 \001(\t\022\021\n\tledger_" +
-      "id\030\004 \001(\t\022\014\n\004type\030\005 \001(\t\022\021\n\tparent_id\030\006 \001(" +
-      "\003\022\024\n\014has_children\030\007 \001(\010\0222\n\010children\030\010 \003(" +
-      "\0132 .com.neptune.cba.TransactionType\022\n\n\002i" +
-      "d\030\t \001(\003\"\007\n\005Empty\"\037\n\021DeleteTypeRequest\022\n\n" +
-      "\002id\030\001 \001(\003\"3\n\022DeleteTypeResponse\022\017\n\007messa" +
-      "ge\030\001 \001(\t\022\014\n\004code\030\002 \001(\t\"q\n\021UpdateTypeRequ" +
-      "est\022\014\n\004name\030\001 \001(\t\022\014\n\004code\030\002 \001(\t\022\023\n\013descr" +
-      "iption\030\003 \001(\t\022\021\n\tledger_id\030\004 \001(\t\022\014\n\004type\030" +
-      "\005 \001(\t\022\n\n\002id\030\006 \001(\003\"3\n\022UpdateTypeResponse\022" +
-      "\017\n\007message\030\001 \001(\t\022\014\n\004code\030\002 \001(\t\"U\n\017AddChi" +
-      "ldRequest\022\021\n\tparent_id\030\001 \001(\003\022/\n\005child\030\002 " +
-      "\001(\0132 .com.neptune.cba.TransactionType\"1\n" +
-      "\020AddChildResponse\022\017\n\007message\030\001 \001(\t\022\014\n\004co" +
-      "de\030\002 \001(\t\":\n\031CreateTransactionResponse\022\017\n" +
-      "\007message\030\001 \001(\t\022\014\n\004code\030\002 \001(\t\"V\n\027Transact" +
-      "ionTypeResponse\022;\n\021transaction_types\030\001 \003" +
-      "(\0132 .com.neptune.cba.TransactionType2\327\003\n" +
-      "\026TransactionTypeService\022V\n\020transaction_t" +
-      "ype\022\026.com.neptune.cba.Empty\032(.com.neptun" +
-      "e.cba.TransactionTypeResponse\"\000\022]\n\013creat" +
-      "e_type\022 .com.neptune.cba.TransactionType" +
-      "\032*.com.neptune.cba.CreateTransactionResp" +
-      "onse\"\000\022X\n\013delete_type\022\".com.neptune.cba." +
-      "DeleteTypeRequest\032#.com.neptune.cba.Dele" +
-      "teTypeResponse\"\000\022X\n\013update_type\022\".com.ne" +
-      "ptune.cba.UpdateTypeRequest\032#.com.neptun" +
-      "e.cba.UpdateTypeResponse\"\000\022R\n\tadd_child\022" +
-      " .com.neptune.cba.AddChildRequest\032!.com." +
-      "neptune.cba.AddChildResponse\"\000B$\n com.ne" +
-      "ptune.cba.transaction.typeP\001b\006proto3"
-    };
-    descriptor = com.google.protobuf.Descriptors.FileDescriptor
-      .internalBuildGeneratedFileFrom(descriptorData,
-        new com.google.protobuf.Descriptors.FileDescriptor[] {
-        });
-    internal_static_com_neptune_cba_TransactionType_descriptor =
-      getDescriptor().getMessageTypes().get(0);
-    internal_static_com_neptune_cba_TransactionType_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_com_neptune_cba_TransactionType_descriptor,
-        new java.lang.String[] { "Name", "Code", "Description", "LedgerId", "Type", "ParentId", "HasChildren", "Children", "Id", });
-    internal_static_com_neptune_cba_Empty_descriptor =
-      getDescriptor().getMessageTypes().get(1);
-    internal_static_com_neptune_cba_Empty_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_com_neptune_cba_Empty_descriptor,
-        new java.lang.String[] { });
-    internal_static_com_neptune_cba_DeleteTypeRequest_descriptor =
-      getDescriptor().getMessageTypes().get(2);
-    internal_static_com_neptune_cba_DeleteTypeRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_com_neptune_cba_DeleteTypeRequest_descriptor,
-        new java.lang.String[] { "Id", });
-    internal_static_com_neptune_cba_DeleteTypeResponse_descriptor =
-      getDescriptor().getMessageTypes().get(3);
-    internal_static_com_neptune_cba_DeleteTypeResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_com_neptune_cba_DeleteTypeResponse_descriptor,
-        new java.lang.String[] { "Message", "Code", });
-    internal_static_com_neptune_cba_UpdateTypeRequest_descriptor =
-      getDescriptor().getMessageTypes().get(4);
-    internal_static_com_neptune_cba_UpdateTypeRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_com_neptune_cba_UpdateTypeRequest_descriptor,
-        new java.lang.String[] { "Name", "Code", "Description", "LedgerId", "Type", "Id", });
-    internal_static_com_neptune_cba_UpdateTypeResponse_descriptor =
-      getDescriptor().getMessageTypes().get(5);
-    internal_static_com_neptune_cba_UpdateTypeResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_com_neptune_cba_UpdateTypeResponse_descriptor,
-        new java.lang.String[] { "Message", "Code", });
-    internal_static_com_neptune_cba_AddChildRequest_descriptor =
-      getDescriptor().getMessageTypes().get(6);
-    internal_static_com_neptune_cba_AddChildRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_com_neptune_cba_AddChildRequest_descriptor,
-        new java.lang.String[] { "ParentId", "Child", });
-    internal_static_com_neptune_cba_AddChildResponse_descriptor =
-      getDescriptor().getMessageTypes().get(7);
-    internal_static_com_neptune_cba_AddChildResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_com_neptune_cba_AddChildResponse_descriptor,
-        new java.lang.String[] { "Message", "Code", });
-    internal_static_com_neptune_cba_CreateTransactionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(8);
-    internal_static_com_neptune_cba_CreateTransactionResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_com_neptune_cba_CreateTransactionResponse_descriptor,
-        new java.lang.String[] { "Message", "Code", });
-    internal_static_com_neptune_cba_TransactionTypeResponse_descriptor =
-      getDescriptor().getMessageTypes().get(9);
-    internal_static_com_neptune_cba_TransactionTypeResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_com_neptune_cba_TransactionTypeResponse_descriptor,
-        new java.lang.String[] { "TransactionTypes", });
+    return com.neptune.cba.transaction.type.TransactionTypeProto.internal_static_com_neptune_cba_TransactionType_descriptor;
   }
 
-  // @@protoc_insertion_point(outer_class_scope)
+  @java.lang.Override
+  protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internalGetFieldAccessorTable() {
+    return com.neptune.cba.transaction.type.TransactionTypeProto.internal_static_com_neptune_cba_TransactionType_fieldAccessorTable
+        .ensureFieldAccessorsInitialized(
+            com.neptune.cba.transaction.type.TransactionType.class, com.neptune.cba.transaction.type.TransactionType.Builder.class);
+  }
+
+  public static final int NAME_FIELD_NUMBER = 1;
+  private volatile java.lang.Object name_;
+  /**
+   * <code>string name = 1;</code>
+   * @return The name.
+   */
+  @java.lang.Override
+  public java.lang.String getName() {
+    java.lang.Object ref = name_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      name_ = s;
+      return s;
+    }
+  }
+  /**
+   * <code>string name = 1;</code>
+   * @return The bytes for name.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getNameBytes() {
+    java.lang.Object ref = name_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      name_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int CODE_FIELD_NUMBER = 2;
+  private volatile java.lang.Object code_;
+  /**
+   * <code>string code = 2;</code>
+   * @return The code.
+   */
+  @java.lang.Override
+  public java.lang.String getCode() {
+    java.lang.Object ref = code_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      code_ = s;
+      return s;
+    }
+  }
+  /**
+   * <code>string code = 2;</code>
+   * @return The bytes for code.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getCodeBytes() {
+    java.lang.Object ref = code_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      code_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int DESCRIPTION_FIELD_NUMBER = 3;
+  private volatile java.lang.Object description_;
+  /**
+   * <code>string description = 3;</code>
+   * @return The description.
+   */
+  @java.lang.Override
+  public java.lang.String getDescription() {
+    java.lang.Object ref = description_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      description_ = s;
+      return s;
+    }
+  }
+  /**
+   * <code>string description = 3;</code>
+   * @return The bytes for description.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getDescriptionBytes() {
+    java.lang.Object ref = description_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      description_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int LEDGER_ID_FIELD_NUMBER = 4;
+  private volatile java.lang.Object ledgerId_;
+  /**
+   * <code>string ledger_id = 4;</code>
+   * @return The ledgerId.
+   */
+  @java.lang.Override
+  public java.lang.String getLedgerId() {
+    java.lang.Object ref = ledgerId_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      ledgerId_ = s;
+      return s;
+    }
+  }
+  /**
+   * <code>string ledger_id = 4;</code>
+   * @return The bytes for ledgerId.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getLedgerIdBytes() {
+    java.lang.Object ref = ledgerId_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      ledgerId_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int TYPE_FIELD_NUMBER = 5;
+  private volatile java.lang.Object type_;
+  /**
+   * <code>string type = 5;</code>
+   * @return The type.
+   */
+  @java.lang.Override
+  public java.lang.String getType() {
+    java.lang.Object ref = type_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      type_ = s;
+      return s;
+    }
+  }
+  /**
+   * <code>string type = 5;</code>
+   * @return The bytes for type.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getTypeBytes() {
+    java.lang.Object ref = type_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      type_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int PARENT_ID_FIELD_NUMBER = 6;
+  private long parentId_;
+  /**
+   * <code>int64 parent_id = 6;</code>
+   * @return The parentId.
+   */
+  @java.lang.Override
+  public long getParentId() {
+    return parentId_;
+  }
+
+  public static final int HAS_CHILDREN_FIELD_NUMBER = 7;
+  private boolean hasChildren_;
+  /**
+   * <code>bool has_children = 7;</code>
+   * @return The hasChildren.
+   */
+  @java.lang.Override
+  public boolean getHasChildren() {
+    return hasChildren_;
+  }
+
+  public static final int CHILDREN_FIELD_NUMBER = 8;
+  private java.util.List<com.neptune.cba.transaction.type.TransactionType> children_;
+  /**
+   * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+   */
+  @java.lang.Override
+  public java.util.List<com.neptune.cba.transaction.type.TransactionType> getChildrenList() {
+    return children_;
+  }
+  /**
+   * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+   */
+  @java.lang.Override
+  public java.util.List<? extends com.neptune.cba.transaction.type.TransactionTypeOrBuilder> 
+      getChildrenOrBuilderList() {
+    return children_;
+  }
+  /**
+   * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+   */
+  @java.lang.Override
+  public int getChildrenCount() {
+    return children_.size();
+  }
+  /**
+   * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+   */
+  @java.lang.Override
+  public com.neptune.cba.transaction.type.TransactionType getChildren(int index) {
+    return children_.get(index);
+  }
+  /**
+   * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+   */
+  @java.lang.Override
+  public com.neptune.cba.transaction.type.TransactionTypeOrBuilder getChildrenOrBuilder(
+      int index) {
+    return children_.get(index);
+  }
+
+  public static final int ID_FIELD_NUMBER = 9;
+  private long id_;
+  /**
+   * <code>int64 id = 9;</code>
+   * @return The id.
+   */
+  @java.lang.Override
+  public long getId() {
+    return id_;
+  }
+
+  private byte memoizedIsInitialized = -1;
+  @java.lang.Override
+  public final boolean isInitialized() {
+    byte isInitialized = memoizedIsInitialized;
+    if (isInitialized == 1) return true;
+    if (isInitialized == 0) return false;
+
+    memoizedIsInitialized = 1;
+    return true;
+  }
+
+  @java.lang.Override
+  public void writeTo(com.google.protobuf.CodedOutputStream output)
+                      throws java.io.IOException {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 1, name_);
+    }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(code_)) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 2, code_);
+    }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(description_)) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 3, description_);
+    }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(ledgerId_)) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 4, ledgerId_);
+    }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(type_)) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 5, type_);
+    }
+    if (parentId_ != 0L) {
+      output.writeInt64(6, parentId_);
+    }
+    if (hasChildren_ != false) {
+      output.writeBool(7, hasChildren_);
+    }
+    for (int i = 0; i < children_.size(); i++) {
+      output.writeMessage(8, children_.get(i));
+    }
+    if (id_ != 0L) {
+      output.writeInt64(9, id_);
+    }
+    getUnknownFields().writeTo(output);
+  }
+
+  @java.lang.Override
+  public int getSerializedSize() {
+    int size = memoizedSize;
+    if (size != -1) return size;
+
+    size = 0;
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, name_);
+    }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(code_)) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, code_);
+    }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(description_)) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, description_);
+    }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(ledgerId_)) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(4, ledgerId_);
+    }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(type_)) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, type_);
+    }
+    if (parentId_ != 0L) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeInt64Size(6, parentId_);
+    }
+    if (hasChildren_ != false) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeBoolSize(7, hasChildren_);
+    }
+    for (int i = 0; i < children_.size(); i++) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeMessageSize(8, children_.get(i));
+    }
+    if (id_ != 0L) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeInt64Size(9, id_);
+    }
+    size += getUnknownFields().getSerializedSize();
+    memoizedSize = size;
+    return size;
+  }
+
+  @java.lang.Override
+  public boolean equals(final java.lang.Object obj) {
+    if (obj == this) {
+     return true;
+    }
+    if (!(obj instanceof com.neptune.cba.transaction.type.TransactionType)) {
+      return super.equals(obj);
+    }
+    com.neptune.cba.transaction.type.TransactionType other = (com.neptune.cba.transaction.type.TransactionType) obj;
+
+    if (!getName()
+        .equals(other.getName())) return false;
+    if (!getCode()
+        .equals(other.getCode())) return false;
+    if (!getDescription()
+        .equals(other.getDescription())) return false;
+    if (!getLedgerId()
+        .equals(other.getLedgerId())) return false;
+    if (!getType()
+        .equals(other.getType())) return false;
+    if (getParentId()
+        != other.getParentId()) return false;
+    if (getHasChildren()
+        != other.getHasChildren()) return false;
+    if (!getChildrenList()
+        .equals(other.getChildrenList())) return false;
+    if (getId()
+        != other.getId()) return false;
+    if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+    return true;
+  }
+
+  @java.lang.Override
+  public int hashCode() {
+    if (memoizedHashCode != 0) {
+      return memoizedHashCode;
+    }
+    int hash = 41;
+    hash = (19 * hash) + getDescriptor().hashCode();
+    hash = (37 * hash) + NAME_FIELD_NUMBER;
+    hash = (53 * hash) + getName().hashCode();
+    hash = (37 * hash) + CODE_FIELD_NUMBER;
+    hash = (53 * hash) + getCode().hashCode();
+    hash = (37 * hash) + DESCRIPTION_FIELD_NUMBER;
+    hash = (53 * hash) + getDescription().hashCode();
+    hash = (37 * hash) + LEDGER_ID_FIELD_NUMBER;
+    hash = (53 * hash) + getLedgerId().hashCode();
+    hash = (37 * hash) + TYPE_FIELD_NUMBER;
+    hash = (53 * hash) + getType().hashCode();
+    hash = (37 * hash) + PARENT_ID_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+        getParentId());
+    hash = (37 * hash) + HAS_CHILDREN_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+        getHasChildren());
+    if (getChildrenCount() > 0) {
+      hash = (37 * hash) + CHILDREN_FIELD_NUMBER;
+      hash = (53 * hash) + getChildrenList().hashCode();
+    }
+    hash = (37 * hash) + ID_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+        getId());
+    hash = (29 * hash) + getUnknownFields().hashCode();
+    memoizedHashCode = hash;
+    return hash;
+  }
+
+  public static com.neptune.cba.transaction.type.TransactionType parseFrom(
+      java.nio.ByteBuffer data)
+      throws com.google.protobuf.InvalidProtocolBufferException {
+    return PARSER.parseFrom(data);
+  }
+  public static com.neptune.cba.transaction.type.TransactionType parseFrom(
+      java.nio.ByteBuffer data,
+      com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+      throws com.google.protobuf.InvalidProtocolBufferException {
+    return PARSER.parseFrom(data, extensionRegistry);
+  }
+  public static com.neptune.cba.transaction.type.TransactionType parseFrom(
+      com.google.protobuf.ByteString data)
+      throws com.google.protobuf.InvalidProtocolBufferException {
+    return PARSER.parseFrom(data);
+  }
+  public static com.neptune.cba.transaction.type.TransactionType parseFrom(
+      com.google.protobuf.ByteString data,
+      com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+      throws com.google.protobuf.InvalidProtocolBufferException {
+    return PARSER.parseFrom(data, extensionRegistry);
+  }
+  public static com.neptune.cba.transaction.type.TransactionType parseFrom(byte[] data)
+      throws com.google.protobuf.InvalidProtocolBufferException {
+    return PARSER.parseFrom(data);
+  }
+  public static com.neptune.cba.transaction.type.TransactionType parseFrom(
+      byte[] data,
+      com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+      throws com.google.protobuf.InvalidProtocolBufferException {
+    return PARSER.parseFrom(data, extensionRegistry);
+  }
+  public static com.neptune.cba.transaction.type.TransactionType parseFrom(java.io.InputStream input)
+      throws java.io.IOException {
+    return com.google.protobuf.GeneratedMessageV3
+        .parseWithIOException(PARSER, input);
+  }
+  public static com.neptune.cba.transaction.type.TransactionType parseFrom(
+      java.io.InputStream input,
+      com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+      throws java.io.IOException {
+    return com.google.protobuf.GeneratedMessageV3
+        .parseWithIOException(PARSER, input, extensionRegistry);
+  }
+  public static com.neptune.cba.transaction.type.TransactionType parseDelimitedFrom(java.io.InputStream input)
+      throws java.io.IOException {
+    return com.google.protobuf.GeneratedMessageV3
+        .parseDelimitedWithIOException(PARSER, input);
+  }
+  public static com.neptune.cba.transaction.type.TransactionType parseDelimitedFrom(
+      java.io.InputStream input,
+      com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+      throws java.io.IOException {
+    return com.google.protobuf.GeneratedMessageV3
+        .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+  }
+  public static com.neptune.cba.transaction.type.TransactionType parseFrom(
+      com.google.protobuf.CodedInputStream input)
+      throws java.io.IOException {
+    return com.google.protobuf.GeneratedMessageV3
+        .parseWithIOException(PARSER, input);
+  }
+  public static com.neptune.cba.transaction.type.TransactionType parseFrom(
+      com.google.protobuf.CodedInputStream input,
+      com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+      throws java.io.IOException {
+    return com.google.protobuf.GeneratedMessageV3
+        .parseWithIOException(PARSER, input, extensionRegistry);
+  }
+
+  @java.lang.Override
+  public Builder newBuilderForType() { return newBuilder(); }
+  public static Builder newBuilder() {
+    return DEFAULT_INSTANCE.toBuilder();
+  }
+  public static Builder newBuilder(com.neptune.cba.transaction.type.TransactionType prototype) {
+    return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+  }
+  @java.lang.Override
+  public Builder toBuilder() {
+    return this == DEFAULT_INSTANCE
+        ? new Builder() : new Builder().mergeFrom(this);
+  }
+
+  @java.lang.Override
+  protected Builder newBuilderForType(
+      com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+    Builder builder = new Builder(parent);
+    return builder;
+  }
+  /**
+   * Protobuf type {@code com.neptune.cba.TransactionType}
+   */
+  public static final class Builder extends
+      com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+      // @@protoc_insertion_point(builder_implements:com.neptune.cba.TransactionType)
+      com.neptune.cba.transaction.type.TransactionTypeOrBuilder {
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.neptune.cba.transaction.type.TransactionTypeProto.internal_static_com_neptune_cba_TransactionType_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.neptune.cba.transaction.type.TransactionTypeProto.internal_static_com_neptune_cba_TransactionType_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.neptune.cba.transaction.type.TransactionType.class, com.neptune.cba.transaction.type.TransactionType.Builder.class);
+    }
+
+    // Construct using com.neptune.cba.transaction.type.TransactionType.newBuilder()
+    private Builder() {
+
+    }
+
+    private Builder(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      super(parent);
+
+    }
+    @java.lang.Override
+    public Builder clear() {
+      super.clear();
+      name_ = "";
+
+      code_ = "";
+
+      description_ = "";
+
+      ledgerId_ = "";
+
+      type_ = "";
+
+      parentId_ = 0L;
+
+      hasChildren_ = false;
+
+      if (childrenBuilder_ == null) {
+        children_ = java.util.Collections.emptyList();
+      } else {
+        children_ = null;
+        childrenBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00000001);
+      id_ = 0L;
+
+      return this;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor
+        getDescriptorForType() {
+      return com.neptune.cba.transaction.type.TransactionTypeProto.internal_static_com_neptune_cba_TransactionType_descriptor;
+    }
+
+    @java.lang.Override
+    public com.neptune.cba.transaction.type.TransactionType getDefaultInstanceForType() {
+      return com.neptune.cba.transaction.type.TransactionType.getDefaultInstance();
+    }
+
+    @java.lang.Override
+    public com.neptune.cba.transaction.type.TransactionType build() {
+      com.neptune.cba.transaction.type.TransactionType result = buildPartial();
+      if (!result.isInitialized()) {
+        throw newUninitializedMessageException(result);
+      }
+      return result;
+    }
+
+    @java.lang.Override
+    public com.neptune.cba.transaction.type.TransactionType buildPartial() {
+      com.neptune.cba.transaction.type.TransactionType result = new com.neptune.cba.transaction.type.TransactionType(this);
+      int from_bitField0_ = bitField0_;
+      result.name_ = name_;
+      result.code_ = code_;
+      result.description_ = description_;
+      result.ledgerId_ = ledgerId_;
+      result.type_ = type_;
+      result.parentId_ = parentId_;
+      result.hasChildren_ = hasChildren_;
+      if (childrenBuilder_ == null) {
+        if (((bitField0_ & 0x00000001) != 0)) {
+          children_ = java.util.Collections.unmodifiableList(children_);
+          bitField0_ = (bitField0_ & ~0x00000001);
+        }
+        result.children_ = children_;
+      } else {
+        result.children_ = childrenBuilder_.build();
+      }
+      result.id_ = id_;
+      onBuilt();
+      return result;
+    }
+
+    @java.lang.Override
+    public Builder clone() {
+      return super.clone();
+    }
+    @java.lang.Override
+    public Builder setField(
+        com.google.protobuf.Descriptors.FieldDescriptor field,
+        java.lang.Object value) {
+      return super.setField(field, value);
+    }
+    @java.lang.Override
+    public Builder clearField(
+        com.google.protobuf.Descriptors.FieldDescriptor field) {
+      return super.clearField(field);
+    }
+    @java.lang.Override
+    public Builder clearOneof(
+        com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+      return super.clearOneof(oneof);
+    }
+    @java.lang.Override
+    public Builder setRepeatedField(
+        com.google.protobuf.Descriptors.FieldDescriptor field,
+        int index, java.lang.Object value) {
+      return super.setRepeatedField(field, index, value);
+    }
+    @java.lang.Override
+    public Builder addRepeatedField(
+        com.google.protobuf.Descriptors.FieldDescriptor field,
+        java.lang.Object value) {
+      return super.addRepeatedField(field, value);
+    }
+    @java.lang.Override
+    public Builder mergeFrom(com.google.protobuf.Message other) {
+      if (other instanceof com.neptune.cba.transaction.type.TransactionType) {
+        return mergeFrom((com.neptune.cba.transaction.type.TransactionType)other);
+      } else {
+        super.mergeFrom(other);
+        return this;
+      }
+    }
+
+    public Builder mergeFrom(com.neptune.cba.transaction.type.TransactionType other) {
+      if (other == com.neptune.cba.transaction.type.TransactionType.getDefaultInstance()) return this;
+      if (!other.getName().isEmpty()) {
+        name_ = other.name_;
+        onChanged();
+      }
+      if (!other.getCode().isEmpty()) {
+        code_ = other.code_;
+        onChanged();
+      }
+      if (!other.getDescription().isEmpty()) {
+        description_ = other.description_;
+        onChanged();
+      }
+      if (!other.getLedgerId().isEmpty()) {
+        ledgerId_ = other.ledgerId_;
+        onChanged();
+      }
+      if (!other.getType().isEmpty()) {
+        type_ = other.type_;
+        onChanged();
+      }
+      if (other.getParentId() != 0L) {
+        setParentId(other.getParentId());
+      }
+      if (other.getHasChildren() != false) {
+        setHasChildren(other.getHasChildren());
+      }
+      if (childrenBuilder_ == null) {
+        if (!other.children_.isEmpty()) {
+          if (children_.isEmpty()) {
+            children_ = other.children_;
+            bitField0_ = (bitField0_ & ~0x00000001);
+          } else {
+            ensureChildrenIsMutable();
+            children_.addAll(other.children_);
+          }
+          onChanged();
+        }
+      } else {
+        if (!other.children_.isEmpty()) {
+          if (childrenBuilder_.isEmpty()) {
+            childrenBuilder_.dispose();
+            childrenBuilder_ = null;
+            children_ = other.children_;
+            bitField0_ = (bitField0_ & ~0x00000001);
+            childrenBuilder_ = 
+              com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                 getChildrenFieldBuilder() : null;
+          } else {
+            childrenBuilder_.addAllMessages(other.children_);
+          }
+        }
+      }
+      if (other.getId() != 0L) {
+        setId(other.getId());
+      }
+      this.mergeUnknownFields(other.getUnknownFields());
+      onChanged();
+      return this;
+    }
+
+    @java.lang.Override
+    public final boolean isInitialized() {
+      return true;
+    }
+
+    @java.lang.Override
+    public Builder mergeFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              name_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 10
+            case 18: {
+              code_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 18
+            case 26: {
+              description_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 26
+            case 34: {
+              ledgerId_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 34
+            case 42: {
+              type_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 42
+            case 48: {
+              parentId_ = input.readInt64();
+
+              break;
+            } // case 48
+            case 56: {
+              hasChildren_ = input.readBool();
+
+              break;
+            } // case 56
+            case 66: {
+              com.neptune.cba.transaction.type.TransactionType m =
+                  input.readMessage(
+                      com.neptune.cba.transaction.type.TransactionType.parser(),
+                      extensionRegistry);
+              if (childrenBuilder_ == null) {
+                ensureChildrenIsMutable();
+                children_.add(m);
+              } else {
+                childrenBuilder_.addMessage(m);
+              }
+              break;
+            } // case 66
+            case 72: {
+              id_ = input.readInt64();
+
+              break;
+            } // case 72
+            default: {
+              if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                done = true; // was an endgroup tag
+              }
+              break;
+            } // default:
+          } // switch (tag)
+        } // while (!done)
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.unwrapIOException();
+      } finally {
+        onChanged();
+      } // finally
+      return this;
+    }
+    private int bitField0_;
+
+    private java.lang.Object name_ = "";
+    /**
+     * <code>string name = 1;</code>
+     * @return The name.
+     */
+    public java.lang.String getName() {
+      java.lang.Object ref = name_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        name_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <code>string name = 1;</code>
+     * @return The bytes for name.
+     */
+    public com.google.protobuf.ByteString
+        getNameBytes() {
+      java.lang.Object ref = name_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        name_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <code>string name = 1;</code>
+     * @param value The name to set.
+     * @return This builder for chaining.
+     */
+    public Builder setName(
+        java.lang.String value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  
+      name_ = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string name = 1;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearName() {
+      
+      name_ = getDefaultInstance().getName();
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string name = 1;</code>
+     * @param value The bytes for name to set.
+     * @return This builder for chaining.
+     */
+    public Builder setNameBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+      
+      name_ = value;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object code_ = "";
+    /**
+     * <code>string code = 2;</code>
+     * @return The code.
+     */
+    public java.lang.String getCode() {
+      java.lang.Object ref = code_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        code_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <code>string code = 2;</code>
+     * @return The bytes for code.
+     */
+    public com.google.protobuf.ByteString
+        getCodeBytes() {
+      java.lang.Object ref = code_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        code_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <code>string code = 2;</code>
+     * @param value The code to set.
+     * @return This builder for chaining.
+     */
+    public Builder setCode(
+        java.lang.String value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  
+      code_ = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string code = 2;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearCode() {
+      
+      code_ = getDefaultInstance().getCode();
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string code = 2;</code>
+     * @param value The bytes for code to set.
+     * @return This builder for chaining.
+     */
+    public Builder setCodeBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+      
+      code_ = value;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object description_ = "";
+    /**
+     * <code>string description = 3;</code>
+     * @return The description.
+     */
+    public java.lang.String getDescription() {
+      java.lang.Object ref = description_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        description_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <code>string description = 3;</code>
+     * @return The bytes for description.
+     */
+    public com.google.protobuf.ByteString
+        getDescriptionBytes() {
+      java.lang.Object ref = description_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        description_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <code>string description = 3;</code>
+     * @param value The description to set.
+     * @return This builder for chaining.
+     */
+    public Builder setDescription(
+        java.lang.String value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  
+      description_ = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string description = 3;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearDescription() {
+      
+      description_ = getDefaultInstance().getDescription();
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string description = 3;</code>
+     * @param value The bytes for description to set.
+     * @return This builder for chaining.
+     */
+    public Builder setDescriptionBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+      
+      description_ = value;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object ledgerId_ = "";
+    /**
+     * <code>string ledger_id = 4;</code>
+     * @return The ledgerId.
+     */
+    public java.lang.String getLedgerId() {
+      java.lang.Object ref = ledgerId_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        ledgerId_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <code>string ledger_id = 4;</code>
+     * @return The bytes for ledgerId.
+     */
+    public com.google.protobuf.ByteString
+        getLedgerIdBytes() {
+      java.lang.Object ref = ledgerId_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        ledgerId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <code>string ledger_id = 4;</code>
+     * @param value The ledgerId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setLedgerId(
+        java.lang.String value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  
+      ledgerId_ = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string ledger_id = 4;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearLedgerId() {
+      
+      ledgerId_ = getDefaultInstance().getLedgerId();
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string ledger_id = 4;</code>
+     * @param value The bytes for ledgerId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setLedgerIdBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+      
+      ledgerId_ = value;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object type_ = "";
+    /**
+     * <code>string type = 5;</code>
+     * @return The type.
+     */
+    public java.lang.String getType() {
+      java.lang.Object ref = type_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        type_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <code>string type = 5;</code>
+     * @return The bytes for type.
+     */
+    public com.google.protobuf.ByteString
+        getTypeBytes() {
+      java.lang.Object ref = type_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        type_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <code>string type = 5;</code>
+     * @param value The type to set.
+     * @return This builder for chaining.
+     */
+    public Builder setType(
+        java.lang.String value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  
+      type_ = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string type = 5;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearType() {
+      
+      type_ = getDefaultInstance().getType();
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>string type = 5;</code>
+     * @param value The bytes for type to set.
+     * @return This builder for chaining.
+     */
+    public Builder setTypeBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+      
+      type_ = value;
+      onChanged();
+      return this;
+    }
+
+    private long parentId_ ;
+    /**
+     * <code>int64 parent_id = 6;</code>
+     * @return The parentId.
+     */
+    @java.lang.Override
+    public long getParentId() {
+      return parentId_;
+    }
+    /**
+     * <code>int64 parent_id = 6;</code>
+     * @param value The parentId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setParentId(long value) {
+      
+      parentId_ = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>int64 parent_id = 6;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearParentId() {
+      
+      parentId_ = 0L;
+      onChanged();
+      return this;
+    }
+
+    private boolean hasChildren_ ;
+    /**
+     * <code>bool has_children = 7;</code>
+     * @return The hasChildren.
+     */
+    @java.lang.Override
+    public boolean getHasChildren() {
+      return hasChildren_;
+    }
+    /**
+     * <code>bool has_children = 7;</code>
+     * @param value The hasChildren to set.
+     * @return This builder for chaining.
+     */
+    public Builder setHasChildren(boolean value) {
+      
+      hasChildren_ = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>bool has_children = 7;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearHasChildren() {
+      
+      hasChildren_ = false;
+      onChanged();
+      return this;
+    }
+
+    private java.util.List<com.neptune.cba.transaction.type.TransactionType> children_ =
+      java.util.Collections.emptyList();
+    private void ensureChildrenIsMutable() {
+      if (!((bitField0_ & 0x00000001) != 0)) {
+        children_ = new java.util.ArrayList<com.neptune.cba.transaction.type.TransactionType>(children_);
+        bitField0_ |= 0x00000001;
+       }
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilderV3<
+        com.neptune.cba.transaction.type.TransactionType, com.neptune.cba.transaction.type.TransactionType.Builder, com.neptune.cba.transaction.type.TransactionTypeOrBuilder> childrenBuilder_;
+
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public java.util.List<com.neptune.cba.transaction.type.TransactionType> getChildrenList() {
+      if (childrenBuilder_ == null) {
+        return java.util.Collections.unmodifiableList(children_);
+      } else {
+        return childrenBuilder_.getMessageList();
+      }
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public int getChildrenCount() {
+      if (childrenBuilder_ == null) {
+        return children_.size();
+      } else {
+        return childrenBuilder_.getCount();
+      }
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public com.neptune.cba.transaction.type.TransactionType getChildren(int index) {
+      if (childrenBuilder_ == null) {
+        return children_.get(index);
+      } else {
+        return childrenBuilder_.getMessage(index);
+      }
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public Builder setChildren(
+        int index, com.neptune.cba.transaction.type.TransactionType value) {
+      if (childrenBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureChildrenIsMutable();
+        children_.set(index, value);
+        onChanged();
+      } else {
+        childrenBuilder_.setMessage(index, value);
+      }
+      return this;
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public Builder setChildren(
+        int index, com.neptune.cba.transaction.type.TransactionType.Builder builderForValue) {
+      if (childrenBuilder_ == null) {
+        ensureChildrenIsMutable();
+        children_.set(index, builderForValue.build());
+        onChanged();
+      } else {
+        childrenBuilder_.setMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public Builder addChildren(com.neptune.cba.transaction.type.TransactionType value) {
+      if (childrenBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureChildrenIsMutable();
+        children_.add(value);
+        onChanged();
+      } else {
+        childrenBuilder_.addMessage(value);
+      }
+      return this;
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public Builder addChildren(
+        int index, com.neptune.cba.transaction.type.TransactionType value) {
+      if (childrenBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureChildrenIsMutable();
+        children_.add(index, value);
+        onChanged();
+      } else {
+        childrenBuilder_.addMessage(index, value);
+      }
+      return this;
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public Builder addChildren(
+        com.neptune.cba.transaction.type.TransactionType.Builder builderForValue) {
+      if (childrenBuilder_ == null) {
+        ensureChildrenIsMutable();
+        children_.add(builderForValue.build());
+        onChanged();
+      } else {
+        childrenBuilder_.addMessage(builderForValue.build());
+      }
+      return this;
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public Builder addChildren(
+        int index, com.neptune.cba.transaction.type.TransactionType.Builder builderForValue) {
+      if (childrenBuilder_ == null) {
+        ensureChildrenIsMutable();
+        children_.add(index, builderForValue.build());
+        onChanged();
+      } else {
+        childrenBuilder_.addMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public Builder addAllChildren(
+        java.lang.Iterable<? extends com.neptune.cba.transaction.type.TransactionType> values) {
+      if (childrenBuilder_ == null) {
+        ensureChildrenIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, children_);
+        onChanged();
+      } else {
+        childrenBuilder_.addAllMessages(values);
+      }
+      return this;
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public Builder clearChildren() {
+      if (childrenBuilder_ == null) {
+        children_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+      } else {
+        childrenBuilder_.clear();
+      }
+      return this;
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public Builder removeChildren(int index) {
+      if (childrenBuilder_ == null) {
+        ensureChildrenIsMutable();
+        children_.remove(index);
+        onChanged();
+      } else {
+        childrenBuilder_.remove(index);
+      }
+      return this;
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public com.neptune.cba.transaction.type.TransactionType.Builder getChildrenBuilder(
+        int index) {
+      return getChildrenFieldBuilder().getBuilder(index);
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public com.neptune.cba.transaction.type.TransactionTypeOrBuilder getChildrenOrBuilder(
+        int index) {
+      if (childrenBuilder_ == null) {
+        return children_.get(index);  } else {
+        return childrenBuilder_.getMessageOrBuilder(index);
+      }
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public java.util.List<? extends com.neptune.cba.transaction.type.TransactionTypeOrBuilder> 
+         getChildrenOrBuilderList() {
+      if (childrenBuilder_ != null) {
+        return childrenBuilder_.getMessageOrBuilderList();
+      } else {
+        return java.util.Collections.unmodifiableList(children_);
+      }
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public com.neptune.cba.transaction.type.TransactionType.Builder addChildrenBuilder() {
+      return getChildrenFieldBuilder().addBuilder(
+          com.neptune.cba.transaction.type.TransactionType.getDefaultInstance());
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public com.neptune.cba.transaction.type.TransactionType.Builder addChildrenBuilder(
+        int index) {
+      return getChildrenFieldBuilder().addBuilder(
+          index, com.neptune.cba.transaction.type.TransactionType.getDefaultInstance());
+    }
+    /**
+     * <code>repeated .com.neptune.cba.TransactionType children = 8;</code>
+     */
+    public java.util.List<com.neptune.cba.transaction.type.TransactionType.Builder> 
+         getChildrenBuilderList() {
+      return getChildrenFieldBuilder().getBuilderList();
+    }
+    private com.google.protobuf.RepeatedFieldBuilderV3<
+        com.neptune.cba.transaction.type.TransactionType, com.neptune.cba.transaction.type.TransactionType.Builder, com.neptune.cba.transaction.type.TransactionTypeOrBuilder> 
+        getChildrenFieldBuilder() {
+      if (childrenBuilder_ == null) {
+        childrenBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+            com.neptune.cba.transaction.type.TransactionType, com.neptune.cba.transaction.type.TransactionType.Builder, com.neptune.cba.transaction.type.TransactionTypeOrBuilder>(
+                children_,
+                ((bitField0_ & 0x00000001) != 0),
+                getParentForChildren(),
+                isClean());
+        children_ = null;
+      }
+      return childrenBuilder_;
+    }
+
+    private long id_ ;
+    /**
+     * <code>int64 id = 9;</code>
+     * @return The id.
+     */
+    @java.lang.Override
+    public long getId() {
+      return id_;
+    }
+    /**
+     * <code>int64 id = 9;</code>
+     * @param value The id to set.
+     * @return This builder for chaining.
+     */
+    public Builder setId(long value) {
+      
+      id_ = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>int64 id = 9;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearId() {
+      
+      id_ = 0L;
+      onChanged();
+      return this;
+    }
+    @java.lang.Override
+    public final Builder setUnknownFields(
+        final com.google.protobuf.UnknownFieldSet unknownFields) {
+      return super.setUnknownFields(unknownFields);
+    }
+
+    @java.lang.Override
+    public final Builder mergeUnknownFields(
+        final com.google.protobuf.UnknownFieldSet unknownFields) {
+      return super.mergeUnknownFields(unknownFields);
+    }
+
+
+    // @@protoc_insertion_point(builder_scope:com.neptune.cba.TransactionType)
+  }
+
+  // @@protoc_insertion_point(class_scope:com.neptune.cba.TransactionType)
+  private static final com.neptune.cba.transaction.type.TransactionType DEFAULT_INSTANCE;
+  static {
+    DEFAULT_INSTANCE = new com.neptune.cba.transaction.type.TransactionType();
+  }
+
+  public static com.neptune.cba.transaction.type.TransactionType getDefaultInstance() {
+    return DEFAULT_INSTANCE;
+  }
+
+  private static final com.google.protobuf.Parser<TransactionType>
+      PARSER = new com.google.protobuf.AbstractParser<TransactionType>() {
+    @java.lang.Override
+    public TransactionType parsePartialFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      Builder builder = newBuilder();
+      try {
+        builder.mergeFrom(input, extensionRegistry);
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(builder.buildPartial());
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(e)
+            .setUnfinishedMessage(builder.buildPartial());
+      }
+      return builder.buildPartial();
+    }
+  };
+
+  public static com.google.protobuf.Parser<TransactionType> parser() {
+    return PARSER;
+  }
+
+  @java.lang.Override
+  public com.google.protobuf.Parser<TransactionType> getParserForType() {
+    return PARSER;
+  }
+
+  @java.lang.Override
+  public com.neptune.cba.transaction.type.TransactionType getDefaultInstanceForType() {
+    return DEFAULT_INSTANCE;
+  }
+
 }
+

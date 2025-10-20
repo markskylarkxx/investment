@@ -48,166 +48,6 @@ private static final long serialVersionUID = 0L;
   getUnknownFields() {
     return this.unknownFields;
   }
-  private EasyPayRequest(
-      com.google.protobuf.CodedInputStream input,
-      com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-      throws com.google.protobuf.InvalidProtocolBufferException {
-    this();
-    if (extensionRegistry == null) {
-      throw new java.lang.NullPointerException();
-    }
-    com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-        com.google.protobuf.UnknownFieldSet.newBuilder();
-    try {
-      boolean done = false;
-      while (!done) {
-        int tag = input.readTag();
-        switch (tag) {
-          case 0:
-            done = true;
-            break;
-          case 10: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            sourceInstitutionCode_ = s;
-            break;
-          }
-          case 18: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            beneficiaryAccountName_ = s;
-            break;
-          }
-          case 26: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            beneficiaryAccountNumber_ = s;
-            break;
-          }
-          case 34: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            beneficiaryBankVerificationNumber_ = s;
-            break;
-          }
-          case 42: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            beneficiaryKYCLevel_ = s;
-            break;
-          }
-          case 50: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            originatorAccountName_ = s;
-            break;
-          }
-          case 58: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            destinationInstitutionCode_ = s;
-            break;
-          }
-          case 66: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            originatorAccountNumber_ = s;
-            break;
-          }
-          case 74: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            originatorBankVerificationNumber_ = s;
-            break;
-          }
-          case 80: {
-
-            originatorKYCLevel_ = input.readInt32();
-            break;
-          }
-          case 90: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            mandateReferenceNumber_ = s;
-            break;
-          }
-          case 98: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            nameEnquiryRef_ = s;
-            break;
-          }
-          case 106: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            originatorNarration_ = s;
-            break;
-          }
-          case 114: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            paymentReference_ = s;
-            break;
-          }
-          case 122: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            transactionLocation_ = s;
-            break;
-          }
-          case 130: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            beneficiaryNarration_ = s;
-            break;
-          }
-          case 138: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            billerId_ = s;
-            break;
-          }
-          case 146: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            customerAccountName_ = s;
-            break;
-          }
-          case 154: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            customerAccountNumber_ = s;
-            break;
-          }
-          case 161: {
-
-            amount_ = input.readDouble();
-            break;
-          }
-          case 168: {
-
-            id_ = input.readInt64();
-            break;
-          }
-          default: {
-            if (!parseUnknownField(
-                input, unknownFields, extensionRegistry, tag)) {
-              done = true;
-            }
-            break;
-          }
-        }
-      }
-    } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-      throw e.setUnfinishedMessage(this);
-    } catch (java.io.IOException e) {
-      throw new com.google.protobuf.InvalidProtocolBufferException(
-          e).setUnfinishedMessage(this);
-    } finally {
-      this.unknownFields = unknownFields.build();
-      makeExtensionsImmutable();
-    }
-  }
   public static final com.google.protobuf.Descriptors.Descriptor
       getDescriptor() {
     return com.neptune.cba.transaction.easy_pay.Easypay.internal_static_com_neptune_cba_EasyPayRequest_descriptor;
@@ -952,70 +792,70 @@ private static final long serialVersionUID = 0L;
   @java.lang.Override
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
-    if (!getSourceInstitutionCodeBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(sourceInstitutionCode_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 1, sourceInstitutionCode_);
     }
-    if (!getBeneficiaryAccountNameBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(beneficiaryAccountName_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 2, beneficiaryAccountName_);
     }
-    if (!getBeneficiaryAccountNumberBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(beneficiaryAccountNumber_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 3, beneficiaryAccountNumber_);
     }
-    if (!getBeneficiaryBankVerificationNumberBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(beneficiaryBankVerificationNumber_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 4, beneficiaryBankVerificationNumber_);
     }
-    if (!getBeneficiaryKYCLevelBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(beneficiaryKYCLevel_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 5, beneficiaryKYCLevel_);
     }
-    if (!getOriginatorAccountNameBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(originatorAccountName_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 6, originatorAccountName_);
     }
-    if (!getDestinationInstitutionCodeBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(destinationInstitutionCode_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 7, destinationInstitutionCode_);
     }
-    if (!getOriginatorAccountNumberBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(originatorAccountNumber_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 8, originatorAccountNumber_);
     }
-    if (!getOriginatorBankVerificationNumberBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(originatorBankVerificationNumber_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 9, originatorBankVerificationNumber_);
     }
     if (originatorKYCLevel_ != 0) {
       output.writeInt32(10, originatorKYCLevel_);
     }
-    if (!getMandateReferenceNumberBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(mandateReferenceNumber_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 11, mandateReferenceNumber_);
     }
-    if (!getNameEnquiryRefBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(nameEnquiryRef_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 12, nameEnquiryRef_);
     }
-    if (!getOriginatorNarrationBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(originatorNarration_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 13, originatorNarration_);
     }
-    if (!getPaymentReferenceBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(paymentReference_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 14, paymentReference_);
     }
-    if (!getTransactionLocationBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(transactionLocation_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 15, transactionLocation_);
     }
-    if (!getBeneficiaryNarrationBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(beneficiaryNarration_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 16, beneficiaryNarration_);
     }
-    if (!getBillerIdBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(billerId_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 17, billerId_);
     }
-    if (!getCustomerAccountNameBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(customerAccountName_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 18, customerAccountName_);
     }
-    if (!getCustomerAccountNumberBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(customerAccountNumber_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 19, customerAccountNumber_);
     }
-    if (amount_ != 0D) {
+    if (java.lang.Double.doubleToRawLongBits(amount_) != 0) {
       output.writeDouble(20, amount_);
     }
     if (id_ != 0L) {
       output.writeInt64(21, id_);
     }
-    unknownFields.writeTo(output);
+    getUnknownFields().writeTo(output);
   }
 
   @java.lang.Override
@@ -1024,65 +864,65 @@ private static final long serialVersionUID = 0L;
     if (size != -1) return size;
 
     size = 0;
-    if (!getSourceInstitutionCodeBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(sourceInstitutionCode_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, sourceInstitutionCode_);
     }
-    if (!getBeneficiaryAccountNameBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(beneficiaryAccountName_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, beneficiaryAccountName_);
     }
-    if (!getBeneficiaryAccountNumberBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(beneficiaryAccountNumber_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, beneficiaryAccountNumber_);
     }
-    if (!getBeneficiaryBankVerificationNumberBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(beneficiaryBankVerificationNumber_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(4, beneficiaryBankVerificationNumber_);
     }
-    if (!getBeneficiaryKYCLevelBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(beneficiaryKYCLevel_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, beneficiaryKYCLevel_);
     }
-    if (!getOriginatorAccountNameBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(originatorAccountName_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(6, originatorAccountName_);
     }
-    if (!getDestinationInstitutionCodeBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(destinationInstitutionCode_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(7, destinationInstitutionCode_);
     }
-    if (!getOriginatorAccountNumberBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(originatorAccountNumber_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(8, originatorAccountNumber_);
     }
-    if (!getOriginatorBankVerificationNumberBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(originatorBankVerificationNumber_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(9, originatorBankVerificationNumber_);
     }
     if (originatorKYCLevel_ != 0) {
       size += com.google.protobuf.CodedOutputStream
         .computeInt32Size(10, originatorKYCLevel_);
     }
-    if (!getMandateReferenceNumberBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(mandateReferenceNumber_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(11, mandateReferenceNumber_);
     }
-    if (!getNameEnquiryRefBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(nameEnquiryRef_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(12, nameEnquiryRef_);
     }
-    if (!getOriginatorNarrationBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(originatorNarration_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(13, originatorNarration_);
     }
-    if (!getPaymentReferenceBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(paymentReference_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(14, paymentReference_);
     }
-    if (!getTransactionLocationBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(transactionLocation_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(15, transactionLocation_);
     }
-    if (!getBeneficiaryNarrationBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(beneficiaryNarration_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(16, beneficiaryNarration_);
     }
-    if (!getBillerIdBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(billerId_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(17, billerId_);
     }
-    if (!getCustomerAccountNameBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(customerAccountName_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(18, customerAccountName_);
     }
-    if (!getCustomerAccountNumberBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(customerAccountNumber_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(19, customerAccountNumber_);
     }
-    if (amount_ != 0D) {
+    if (java.lang.Double.doubleToRawLongBits(amount_) != 0) {
       size += com.google.protobuf.CodedOutputStream
         .computeDoubleSize(20, amount_);
     }
@@ -1090,7 +930,7 @@ private static final long serialVersionUID = 0L;
       size += com.google.protobuf.CodedOutputStream
         .computeInt64Size(21, id_);
     }
-    size += unknownFields.getSerializedSize();
+    size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
   }
@@ -1148,7 +988,7 @@ private static final long serialVersionUID = 0L;
             other.getAmount())) return false;
     if (getId()
         != other.getId()) return false;
-    if (!unknownFields.equals(other.unknownFields)) return false;
+    if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
 
@@ -1203,7 +1043,7 @@ private static final long serialVersionUID = 0L;
     hash = (37 * hash) + ID_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
         getId());
-    hash = (29 * hash) + unknownFields.hashCode();
+    hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
   }
@@ -1320,18 +1160,13 @@ private static final long serialVersionUID = 0L;
 
     // Construct using com.neptune.cba.transaction.easy_pay.EasyPayRequest.newBuilder()
     private Builder() {
-      maybeForceBuilderInitialization();
+
     }
 
     private Builder(
         com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
       super(parent);
-      maybeForceBuilderInitialization();
-    }
-    private void maybeForceBuilderInitialization() {
-      if (com.google.protobuf.GeneratedMessageV3
-              .alwaysUseFieldBuilders) {
-      }
+
     }
     @java.lang.Override
     public Builder clear() {
@@ -1554,7 +1389,7 @@ private static final long serialVersionUID = 0L;
       if (other.getId() != 0L) {
         setId(other.getId());
       }
-      this.mergeUnknownFields(other.unknownFields);
+      this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
     }
@@ -1569,17 +1404,135 @@ private static final long serialVersionUID = 0L;
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      com.neptune.cba.transaction.easy_pay.EasyPayRequest parsedMessage = null;
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
       try {
-        parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              sourceInstitutionCode_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 10
+            case 18: {
+              beneficiaryAccountName_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 18
+            case 26: {
+              beneficiaryAccountNumber_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 26
+            case 34: {
+              beneficiaryBankVerificationNumber_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 34
+            case 42: {
+              beneficiaryKYCLevel_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 42
+            case 50: {
+              originatorAccountName_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 50
+            case 58: {
+              destinationInstitutionCode_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 58
+            case 66: {
+              originatorAccountNumber_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 66
+            case 74: {
+              originatorBankVerificationNumber_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 74
+            case 80: {
+              originatorKYCLevel_ = input.readInt32();
+
+              break;
+            } // case 80
+            case 90: {
+              mandateReferenceNumber_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 90
+            case 98: {
+              nameEnquiryRef_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 98
+            case 106: {
+              originatorNarration_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 106
+            case 114: {
+              paymentReference_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 114
+            case 122: {
+              transactionLocation_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 122
+            case 130: {
+              beneficiaryNarration_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 130
+            case 138: {
+              billerId_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 138
+            case 146: {
+              customerAccountName_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 146
+            case 154: {
+              customerAccountNumber_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 154
+            case 161: {
+              amount_ = input.readDouble();
+
+              break;
+            } // case 161
+            case 168: {
+              id_ = input.readInt64();
+
+              break;
+            } // case 168
+            default: {
+              if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                done = true; // was an endgroup tag
+              }
+              break;
+            } // default:
+          } // switch (tag)
+        } // while (!done)
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        parsedMessage = (com.neptune.cba.transaction.easy_pay.EasyPayRequest) e.getUnfinishedMessage();
         throw e.unwrapIOException();
       } finally {
-        if (parsedMessage != null) {
-          mergeFrom(parsedMessage);
-        }
-      }
+        onChanged();
+      } // finally
       return this;
     }
 
@@ -3076,7 +3029,18 @@ private static final long serialVersionUID = 0L;
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return new EasyPayRequest(input, extensionRegistry);
+      Builder builder = newBuilder();
+      try {
+        builder.mergeFrom(input, extensionRegistry);
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(builder.buildPartial());
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(e)
+            .setUnfinishedMessage(builder.buildPartial());
+      }
+      return builder.buildPartial();
     }
   };
 

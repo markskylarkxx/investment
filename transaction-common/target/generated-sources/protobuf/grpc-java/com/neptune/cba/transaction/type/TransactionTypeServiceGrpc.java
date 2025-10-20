@@ -5,8 +5,9 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
 /**
  */
 @javax.annotation.Generated(
-    value = "by gRPC proto compiler (version 1.35.0)",
+    value = "by gRPC proto compiler (version 1.51.0)",
     comments = "Source: transactiontype.proto")
+@io.grpc.stub.annotations.GrpcGenerated
 public final class TransactionTypeServiceGrpc {
 
   private TransactionTypeServiceGrpc() {}
@@ -518,7 +519,7 @@ public final class TransactionTypeServiceGrpc {
 
     @java.lang.Override
     public com.google.protobuf.Descriptors.FileDescriptor getFileDescriptor() {
-      return com.neptune.cba.transaction.type.Transactiontype.getDescriptor();
+      return com.neptune.cba.transaction.type.TransactionTypeProto.getDescriptor();
     }
 
     @java.lang.Override

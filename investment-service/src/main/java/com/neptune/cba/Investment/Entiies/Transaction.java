@@ -1,8 +1,8 @@
 package com.neptune.cba.Investment.Entiies;
 
+import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
-import javax.persistence.*;
 import java.util.Date;
 
 @Entity

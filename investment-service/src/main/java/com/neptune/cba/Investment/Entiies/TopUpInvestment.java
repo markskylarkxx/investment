@@ -1,7 +1,9 @@
 package com.neptune.cba.Investment.Entiies;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
+
 import java.io.Serializable;
+
 @Entity
 public class TopUpInvestment implements Serializable {
 

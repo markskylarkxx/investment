@@ -33,71 +33,6 @@ private static final long serialVersionUID = 0L;
   getUnknownFields() {
     return this.unknownFields;
   }
-  private RepayLoanRequest(
-      com.google.protobuf.CodedInputStream input,
-      com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-      throws com.google.protobuf.InvalidProtocolBufferException {
-    this();
-    if (extensionRegistry == null) {
-      throw new java.lang.NullPointerException();
-    }
-    com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-        com.google.protobuf.UnknownFieldSet.newBuilder();
-    try {
-      boolean done = false;
-      while (!done) {
-        int tag = input.readTag();
-        switch (tag) {
-          case 0:
-            done = true;
-            break;
-          case 10: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            settlementAccount_ = s;
-            break;
-          }
-          case 18: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            loanAccount_ = s;
-            break;
-          }
-          case 29: {
-
-            principalAmount_ = input.readFloat();
-            break;
-          }
-          case 37: {
-
-            interestAmount_ = input.readFloat();
-            break;
-          }
-          case 42: {
-            java.lang.String s = input.readStringRequireUtf8();
-
-            narration_ = s;
-            break;
-          }
-          default: {
-            if (!parseUnknownField(
-                input, unknownFields, extensionRegistry, tag)) {
-              done = true;
-            }
-            break;
-          }
-        }
-      }
-    } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-      throw e.setUnfinishedMessage(this);
-    } catch (java.io.IOException e) {
-      throw new com.google.protobuf.InvalidProtocolBufferException(
-          e).setUnfinishedMessage(this);
-    } finally {
-      this.unknownFields = unknownFields.build();
-      makeExtensionsImmutable();
-    }
-  }
   public static final com.google.protobuf.Descriptors.Descriptor
       getDescriptor() {
     return com.neptune.cba.transaction.loan.Loan.internal_static_com_neptune_cba_RepayLoanRequest_descriptor;
@@ -261,22 +196,22 @@ private static final long serialVersionUID = 0L;
   @java.lang.Override
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
-    if (!getSettlementAccountBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(settlementAccount_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 1, settlementAccount_);
     }
-    if (!getLoanAccountBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(loanAccount_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 2, loanAccount_);
     }
-    if (principalAmount_ != 0F) {
+    if (java.lang.Float.floatToRawIntBits(principalAmount_) != 0) {
       output.writeFloat(3, principalAmount_);
     }
-    if (interestAmount_ != 0F) {
+    if (java.lang.Float.floatToRawIntBits(interestAmount_) != 0) {
       output.writeFloat(4, interestAmount_);
     }
-    if (!getNarrationBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(narration_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 5, narration_);
     }
-    unknownFields.writeTo(output);
+    getUnknownFields().writeTo(output);
   }
 
   @java.lang.Override
@@ -285,24 +220,24 @@ private static final long serialVersionUID = 0L;
     if (size != -1) return size;
 
     size = 0;
-    if (!getSettlementAccountBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(settlementAccount_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, settlementAccount_);
     }
-    if (!getLoanAccountBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(loanAccount_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, loanAccount_);
     }
-    if (principalAmount_ != 0F) {
+    if (java.lang.Float.floatToRawIntBits(principalAmount_) != 0) {
       size += com.google.protobuf.CodedOutputStream
         .computeFloatSize(3, principalAmount_);
     }
-    if (interestAmount_ != 0F) {
+    if (java.lang.Float.floatToRawIntBits(interestAmount_) != 0) {
       size += com.google.protobuf.CodedOutputStream
         .computeFloatSize(4, interestAmount_);
     }
-    if (!getNarrationBytes().isEmpty()) {
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(narration_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, narration_);
     }
-    size += unknownFields.getSerializedSize();
+    size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
   }
@@ -329,7 +264,7 @@ private static final long serialVersionUID = 0L;
             other.getInterestAmount())) return false;
     if (!getNarration()
         .equals(other.getNarration())) return false;
-    if (!unknownFields.equals(other.unknownFields)) return false;
+    if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
 
@@ -352,7 +287,7 @@ private static final long serialVersionUID = 0L;
         getInterestAmount());
     hash = (37 * hash) + NARRATION_FIELD_NUMBER;
     hash = (53 * hash) + getNarration().hashCode();
-    hash = (29 * hash) + unknownFields.hashCode();
+    hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
   }
@@ -469,18 +404,13 @@ private static final long serialVersionUID = 0L;
 
     // Construct using com.neptune.cba.transaction.loan.RepayLoanRequest.newBuilder()
     private Builder() {
-      maybeForceBuilderInitialization();
+
     }
 
     private Builder(
         com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
       super(parent);
-      maybeForceBuilderInitialization();
-    }
-    private void maybeForceBuilderInitialization() {
-      if (com.google.protobuf.GeneratedMessageV3
-              .alwaysUseFieldBuilders) {
-      }
+
     }
     @java.lang.Override
     public Builder clear() {
@@ -592,7 +522,7 @@ private static final long serialVersionUID = 0L;
         narration_ = other.narration_;
         onChanged();
       }
-      this.mergeUnknownFields(other.unknownFields);
+      this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
     }
@@ -607,17 +537,55 @@ private static final long serialVersionUID = 0L;
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
-      com.neptune.cba.transaction.loan.RepayLoanRequest parsedMessage = null;
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
       try {
-        parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              settlementAccount_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 10
+            case 18: {
+              loanAccount_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 18
+            case 29: {
+              principalAmount_ = input.readFloat();
+
+              break;
+            } // case 29
+            case 37: {
+              interestAmount_ = input.readFloat();
+
+              break;
+            } // case 37
+            case 42: {
+              narration_ = input.readStringRequireUtf8();
+
+              break;
+            } // case 42
+            default: {
+              if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                done = true; // was an endgroup tag
+              }
+              break;
+            } // default:
+          } // switch (tag)
+        } // while (!done)
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        parsedMessage = (com.neptune.cba.transaction.loan.RepayLoanRequest) e.getUnfinishedMessage();
         throw e.unwrapIOException();
       } finally {
-        if (parsedMessage != null) {
-          mergeFrom(parsedMessage);
-        }
-      }
+        onChanged();
+      } // finally
       return this;
     }
 
@@ -943,7 +911,18 @@ private static final long serialVersionUID = 0L;
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
-      return new RepayLoanRequest(input, extensionRegistry);
+      Builder builder = newBuilder();
+      try {
+        builder.mergeFrom(input, extensionRegistry);
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(builder.buildPartial());
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(e)
+            .setUnfinishedMessage(builder.buildPartial());
+      }
+      return builder.buildPartial();
     }
   };
 
